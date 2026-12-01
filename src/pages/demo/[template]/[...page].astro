@@ -1,46 +1,36 @@
 ---
 import Page from "../../../layouts/Page.astro";
 import RealtorShell from "../../../components/RealtorShell.astro";
+import AboutPage from "../../../components/AboutPage.astro";
+import JournalIndex from "../../../components/JournalIndex.astro";
 import RealtorHome from "../../../components/RealtorHome.astro";
 import RealtorService from "../../../components/RealtorService.astro";
 import DemoPreview from "../../../components/DemoPreview.astro";
-import { brandFor, isCatalog, type Profile } from "../../../lib/site";
+import { brandFor, isCatalog } from "../../../lib/site";
 import { themes, type Theme } from "../../../lib/themes";
-import { templateDemoProfiles } from "../../../lib/template-demos";
-import { serviceNames, servicePage, type Service } from "../../../lib/services";
+import { demoAbout, demoProfile } from "../../../lib/demo";
+import { realtorPages, servicePage, type RealtorPage } from "../../../lib/services";
 
 export function getStaticPaths() {
   return isCatalog ? Object.keys(themes).flatMap((template) =>
-    [undefined, ...serviceNames].map((page) => ({ params: { template, page } })),
+    realtorPages.map((page) => ({ params: { template, page: page === "home" ? undefined : page } })),
   ) : [];
 }
 
 const template = Astro.params.template as Theme;
-const service = Astro.params.page as Service | undefined;
+const page = (Astro.params.page ?? "home") as RealtorPage;
+const service = page === "buyers" || page === "sellers" ? page : undefined;
 const theme = themes[template];
-const details = Object.hasOwn(templateDemoProfiles, template)
-  ? templateDemoProfiles[template as keyof typeof templateDemoProfiles]
-  : undefined;
-const portrait = details && {
-  image: `/demo-assets/${template}-portrait.webp`,
-  alt: `Illustrative portrait of ${theme.nameSample}`,
-};
-const profile: Profile = {
-  name: theme.nameSample,
-  brokerage: "",
-  phone: "(202) 555-0144",
-  email: "",
-  address: "",
-  license: "",
-  market: theme.marketSample,
-  bio: details?.bio ?? "Buying or selling a home starts with a conversation. Tell me what matters to you and we’ll make a plan for your next move.",
-  disclosures: [],
-};
+const profile = demoProfile(template);
 const copy = service ? servicePage(service, theme.hero, {}, true) : undefined;
+const about = demoAbout(template);
 ---
-<Page title={`${theme.name} ${copy?.label.toLowerCase() ?? "home"} preview`} description={copy?.lead ?? theme.description} privatePage>
-  <RealtorShell {template} brand={brandFor(template)} {profile} demo={template} page={service ?? "home"}>
-    {service && copy ? <RealtorService {service} {copy} {profile} demo={template} /> : <RealtorHome {profile} hero={theme.hero} demo={template} {portrait} />}
+<Page title={`${theme.name} ${copy?.label.toLowerCase() ?? page} preview`} description={copy?.lead ?? theme.description} privatePage>
+  <RealtorShell {template} brand={brandFor(template)} {profile} demo={template} {page}>
+    {service && copy && <RealtorService {service} {copy} {profile} demo={template} />}
+    {page === "home" && <RealtorHome {profile} hero={theme.hero} demo={template} {about} />}
+    {page === "about" && <AboutPage {profile} {about} photo={theme.hero} demo={template} />}
+    {page === "journal" && <JournalIndex {profile} demo={template} />}
   </RealtorShell>
 </Page>
 <DemoPreview />

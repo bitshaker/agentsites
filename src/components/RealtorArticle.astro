@@ -1,0 +1,34 @@
+---
+import { sitePath } from "../lib/paths";
+import type { Photo } from "../lib/services";
+import { publicationDate } from "../lib/blog";
+
+interface Props {
+  title: string;
+  description: string;
+  author: string;
+  journalLink: string;
+  category?: string;
+  cover?: Photo;
+  publishedAt?: Date;
+  sourceUrls?: string[];
+}
+
+const { title, description, author, journalLink, category, cover, publishedAt, sourceUrls = [] } = Astro.props;
+---
+<div class="realtor-page realtor-article">
+  <article>
+    <p class="realtor-kicker"><a href={journalLink}>Journal</a>{category && <> · {category}</>}</p>
+    <h1>{title}</h1>
+    <p class="realtor-intro">{description}</p>
+    <p>By <span data-preview-name>{author}</span>{publishedAt && <> · <time datetime={publishedAt.toISOString()}>{publicationDate.format(publishedAt)}</time></>}</p>
+    {cover && <img class="realtor-article-cover" src={sitePath(cover.image)} alt={cover.alt} decoding="async" />}
+    <slot />
+    {sourceUrls.length > 0 && (
+      <section class="realtor-sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>{sourceUrls.map((url) => <li><a href={url}>{url}</a></li>)}</ul>
+      </section>
+    )}
+  </article>
+</div>

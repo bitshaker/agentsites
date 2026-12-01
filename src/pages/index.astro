@@ -10,6 +10,7 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
+  ...(site.about.portrait && site.siteUrl ? { image: new URL(site.about.portrait.image, site.siteUrl).href } : {}),
   jobTitle: "Real estate agent",
   worksFor: { "@type": "Organization", name: profile.brokerage },
   telephone: profile.phone,
@@ -24,7 +25,7 @@ const structuredData = {
 ) : (
   <Page title={`${profile.name} | Real Estate in ${profile.market}`} description={hero.summary} image={hero.image} imageAlt={hero.alt} {structuredData}>
     <RealtorShell {template} brand={brandFor(template, site.brand)} {profile} page="home">
-      <RealtorHome {profile} {hero} services={site.services} />
+      <RealtorHome {profile} {hero} services={site.services} about={site.about} />
     </RealtorShell>
   </Page>
 )}

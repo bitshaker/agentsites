@@ -27,6 +27,7 @@
       const value = typeof input === "string" ? input.trim() : "";
       document.querySelectorAll<HTMLElement>(`[data-preview-${key}]`).forEach((element) => {
         element.textContent = (key === "license" && value ? `License ${value}` : value) || original.get(element) || "";
+        if (["license", "brokerage", "address"].includes(key)) element.hidden = !element.textContent;
         if (element instanceof HTMLAnchorElement && key === "email") {
           element.hidden = !value;
           if (value) element.href = "mailto:" + value;

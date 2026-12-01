@@ -1,16 +1,10 @@
 import { readFileSync } from "node:fs";
 import type { APIRoute } from "astro";
 import { isCatalog } from "../../lib/site";
-import { demoServiceAssets } from "../../lib/services";
-import { themes } from "../../lib/themes";
-import { templateDemoProfiles } from "../../lib/template-demos";
+import { demoImageAssets } from "../../lib/demo";
 
 export function getStaticPaths() {
-  return isCatalog ? [
-    ...Object.keys(themes).flatMap((id) => [id, id + "-thumb"]),
-    ...Object.keys(templateDemoProfiles).map((id) => id + "-portrait"),
-    ...demoServiceAssets,
-  ]
+  return isCatalog ? demoImageAssets
     .map((asset) => ({ params: { asset } })) : [];
 }
 

@@ -3,12 +3,18 @@ import type { Theme } from "./themes";
 
 export const serviceNames = ["buyers", "sellers"] as const;
 export type Service = (typeof serviceNames)[number];
-export type RealtorPage = "home" | Service;
+export const realtorPages = ["home", ...serviceNames, "about", "journal"] as const;
+export type RealtorPage = (typeof realtorPages)[number];
 export type Photo = { image: string; alt: string };
 
 export function realtorPath(page: RealtorPage, demo?: Theme) {
   const root = sitePath(demo ? `/demo/${demo}/` : "/");
-  return page === "home" ? root : `${root}${page}/`;
+  const slug = page === "journal" && !demo ? "blog" : page;
+  return page === "home" ? root : `${root}${slug}/`;
+}
+
+export function journalArticlePath(slug: string, demo?: Theme) {
+  return realtorPath("journal", demo) + slug + "/";
 }
 
 export const servicePhotos = {

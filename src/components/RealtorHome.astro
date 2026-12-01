@@ -1,21 +1,23 @@
 ---
 import { sitePath } from "../lib/paths";
-import { publishedPosts, publicationDate } from "../lib/blog";
+import "../styles/home-stories.css";
 import { realtorPath, serviceCard, serviceNames, type Photo, type ServiceOverrides } from "../lib/services";
-import type { Profile } from "../lib/site";
+import type { About, Profile } from "../lib/site";
 import type { Theme } from "../lib/themes";
 import CallLink from "./CallLink.astro";
+import HomeAbout from "./HomeAbout.astro";
+import HomeJournal from "./HomeJournal.astro";
+import HomeContact from "./HomeContact.astro";
 
 interface Props {
   profile: Profile;
   hero: Photo & { headline: string; summary: string };
   demo?: Theme;
-  portrait?: Photo;
+  about?: About;
   services?: Partial<Record<(typeof serviceNames)[number], ServiceOverrides>>;
 }
 
-const { profile, hero, demo, portrait, services } = Astro.props;
-const posts = demo ? [] : (await publishedPosts()).slice(0, 3);
+const { profile, hero, demo, about, services } = Astro.props;
 const call = { name: profile.name, phone: profile.phone, preview: !!demo };
 ---
 <section class="realtor-hero" aria-labelledby="realtor-hero-title">
@@ -51,48 +53,6 @@ const call = { name: profile.name, phone: profile.phone, preview: !!demo };
   </div>
 </section>
 
-<section class:list={["realtor-section", "realtor-about", portrait && "realtor-about-with-portrait"]} id="about">
-  <div class="realtor-about-copy">
-    <p class="realtor-kicker">About</p>
-    <h2>Meet <span data-preview-name>{profile.name}</span></h2>
-    <p>{profile.bio}</p>
-  </div>
-  {portrait && <img class="home-about-image" src={sitePath(portrait.image)} alt={portrait.alt} loading="lazy" decoding="async" />}
-</section>
-{(demo || posts.length > 0) && (
-  <section class="realtor-section realtor-journal" id="journal">
-    <p class="realtor-kicker">Journal</p>
-    <h2>Notes for your next move</h2>
-    {demo ? <p>Practical questions to ask as you get ready to buy or sell.</p> : (
-      <div class="realtor-post-grid">
-        {posts.map(({ id, data }) => (
-          <article>
-            <time datetime={data.publishedAt!.toISOString()}>{publicationDate.format(data.publishedAt)}</time>
-            <h3><a href={`/blog/${id}/`}>{data.title}</a></h3>
-            <p>{data.description}</p>
-          </article>
-        ))}
-      </div>
-    )}
-  </section>
-)}
-<section class="realtor-section realtor-contact" id="contact">
-  <p class="realtor-kicker">Contact</p>
-  <h2>Tell me what you’re looking for.</h2>
-  <div class="realtor-contact-links">
-    {demo ? <p><span data-preview-number>{profile.phone}</span> · Sample preview</p> : <CallLink {...call} class="realtor-button" showNumber />}
-    <a hidden={!profile.email} data-preview-email href={profile.email ? `mailto:${profile.email}` : undefined}>{profile.email}</a>
-    <p data-preview-address>{profile.address}</p>
-  </div>
-</section>
-
-<style>
-  .realtor-about-copy > p:last-child { max-width: 60ch; }
-  .realtor-about-with-portrait { display: grid; align-items: center; gap: clamp(1.4rem, 6vw, 5rem); }
-  .home-about-image { width: 100%; max-width: 25rem; aspect-ratio: 4 / 5; object-fit: cover; }
-  @media (min-width: 651px) {
-    .realtor-about-with-portrait { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
-    .realtor-about-copy { grid-area: 1 / 2; }
-    .home-about-image { grid-area: 1 / 1; }
-  }
-</style>
+<HomeAbout {profile} {about} {demo} />
+<HomeJournal {demo} />
+<HomeContact {profile} photo={hero} preview={!!demo} />

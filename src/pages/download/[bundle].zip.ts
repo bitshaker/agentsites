@@ -1,9 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { zipSync, strToU8, type Zippable } from "fflate";
 import { isCatalog, site } from "../../lib/site";
-import { demoServiceAssets } from "../../lib/services";
-import { themes } from "../../lib/themes";
-import { templateDemoProfiles } from "../../lib/template-demos";
+import { demoImageAssets } from "../../lib/demo";
 
 export function getStaticPaths() {
   return isCatalog ? [{ params: { bundle: "agent-sites-starter" } }] : [];
@@ -28,20 +26,16 @@ export function GET() {
     "src/content.config.ts", "src/content/blog/first-buyer-consultation.md",
     ".github/workflows/build.yml", ".github/workflows/live.yml",
   ]) include(file);
-  for (const directory of ["src/components", "src/layouts", "src/lib", "src/pages", "src/styles", "docs", "scripts"]) {
+  for (const directory of ["src/components", "src/layouts", "src/lib", "src/pages", "src/styles", "docs", "scripts", "examples/journal"]) {
     includeDirectory(directory);
   }
-  for (const asset of [
-    ...Object.keys(themes).flatMap((id) => [id, id + "-thumb"]),
-    ...Object.keys(templateDemoProfiles).map((id) => id + "-portrait"),
-    ...demoServiceAssets,
-  ]) {
+  for (const asset of demoImageAssets) {
     include(`examples/images/${asset}.webp`);
   }
 
   const blankProfile = Object.fromEntries(Object.keys(site.profile).map((field) => [field, field === "disclosures" ? [] : ""]));
   files["agent-sites/site.config.json"] = strToU8(JSON.stringify({
-    ...site, mode: "catalog", indexable: false, siteUrl: "", template: "dwell", brand: {}, services: {},
+    ...site, mode: "catalog", indexable: false, siteUrl: "", template: "dwell", brand: {}, about: {}, services: {},
     profile: blankProfile, hero: { headline: "", summary: "", image: "", alt: "" },
   }, null, 2) + "\n");
 

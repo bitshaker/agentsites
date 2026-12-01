@@ -2,7 +2,7 @@
 import "../styles/catalog.css";
 import { sitePath } from "../lib/paths";
 import { fonts, themes } from "../lib/themes";
-import { realtorPath, servicePhotos } from "../lib/services";
+import { realtorPath, realtorPages, servicePhotos } from "../lib/services";
 
 const initial = themes.dwell;
 const initialPath = realtorPath("home", "dwell");
@@ -59,13 +59,13 @@ const steps = [
         <div class="section-head">
           <div>
             <h2 id="templates-title">Template studio</h2>
-            <p>Browse each site’s home, buyer, and seller pages.</p>
+            <p>Explore the pages in each design.</p>
           </div>
           <div class="preview-tools">
             <div class="page-toggle" aria-label="Preview page" role="group">
-              <button type="button" data-demo-page="home" aria-pressed="true">Home</button>
-              <button type="button" data-demo-page="buyers" aria-pressed="false">Buyers</button>
-              <button type="button" data-demo-page="sellers" aria-pressed="false">Sellers</button>
+              {realtorPages.map((page) => (
+                <button type="button" data-demo-page={page} aria-pressed={page === "home" ? "true" : "false"}>{page[0].toUpperCase() + page.slice(1)}</button>
+              ))}
             </div>
             <div class="device-toggle" aria-label="Preview size" role="group">
               <button type="button" data-device="desktop" aria-pressed="true"><span class="icon icon-desktop" aria-hidden="true"></span> Desktop</button>
@@ -201,7 +201,7 @@ const steps = [
 <script>
   import { buttonText, contrastRatio, themes, type Brand, type Theme } from "../lib/themes";
   import { setupPrompt } from "../lib/handoff";
-  import { realtorPath, type RealtorPage } from "../lib/services";
+  import { realtorPages, realtorPath, type RealtorPage } from "../lib/services";
 
   const frame = document.querySelector<HTMLIFrameElement>("[data-preview-frame]")!;
   const viewport = document.querySelector<HTMLElement>("[data-frame-viewport]")!;
@@ -361,10 +361,15 @@ const steps = [
   custom.addEventListener("submit", (event) => event.preventDefault());
   frame.addEventListener("load", () => {
     const path = frame.contentWindow?.location.pathname;
-    const next = (["home", "buyers", "sellers"] as const).find((candidate) => realtorPath(candidate, template) === path);
+    const next = realtorPages.find((candidate) => realtorPath(candidate, template) === path);
     if (next) {
       page = next;
       updatePreviewControls();
+    } else if (path?.startsWith(realtorPath("journal", template))) {
+      page = "journal";
+      updatePreviewControls();
+      openPreview.href = path;
+      frame.title = `${themes[template].name} journal article preview`;
     }
     updatePreview();
   });

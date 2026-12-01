@@ -2,6 +2,12 @@
 
 Use the repository as the CMS. Business details live in `site.config.json`. Journal entries live in `src/content/blog/`.
 
+## Personalize the homepage and About page
+
+- Use `profile.bio` to explain what you help clients notice or decide in your market. Short paragraphs separated by a blank line work well. The homepage and the standalone `/about/` page use the same public profile. Set optional `about.story` for a longer, first-person explanation of your approach on the standalone page.
+- Add an approved headshot using `about.portrait` with `image` and `alt`. Add up to four `about.specialties` with `title` and `detail` to explain what that experience helps clients do. Claims about designations, years of experience, or results need confirmation before publishing. [The StoryBrand framework](https://storybrand.com/learn-the-framework/)
+- The homepage features up to three published articles and links to the full archive at `/blog/`. Both views offer the buying and selling guides when the journal has no published articles. Preview the primary phone link, secondary email, and office address on mobile.
+
 ## Customize the buyer and seller pages
 
 - The homepage and navigation link to `/buyers/` and `/sellers/`. Each follows the client's goal, the problem they face, your guidance, a three-step plan, common questions, and a direct call. Review the copy in `src/lib/services.ts` and change any promise that does not match the services you offer. [The StoryBrand framework](https://storybrand.com/learn-the-framework/)
@@ -12,7 +18,7 @@ Use the repository as the CMS. Business details live in `site.config.json`. Jour
 ## Publish a journal article
 
 1. Gather a useful local question, first-hand details from the realtor, and primary sources. Verify market numbers, scope, dates, and citations. Send regulated or brokerage-sensitive claims for the realtor's review. Check that property images and listing details can be reused.
-2. Add Markdown with `title`, `description`, `status: draft`, and `sourceUrls` when used. Assume every file committed to a public repository can be read. Leave private client details outside Git.
+2. Add Markdown with `title`, `description`, `status: draft`, and `sourceUrls` when used. Add an optional `category` and a `cover` with `image` under `/images/` and descriptive `alt` text. Assume every file committed to a public repository can be read. Leave private client details outside Git.
 3. Ask the reviewer to approve the wording and evidence. To render a draft in a preview build, set it to `published` with an effective `publishedAt` date on a preview branch and use `SITE_PREVIEW=1 npm run build` locally. Check the route and links. Use a private share if the article is sensitive.
 4. After approval, land the publication change through the normal CI and release flow. Use a current date or schedule a build for a future publication date, since static output changes on each build. Confirm the live article renders, its title and description are descriptive, the canonical URL points to itself, and the sitemap includes it. Keep established slugs or configure permanent redirects.
 

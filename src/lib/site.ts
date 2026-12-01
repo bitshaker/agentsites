@@ -1,15 +1,13 @@
-import { existsSync } from "node:fs";
-import { resolve, sep } from "node:path";
 import { z } from "astro/zod";
 import configInput from "../../site.config.json";
 import { serviceNames } from "./services";
 import { phoneHref } from "./phone";
+import { isPublicImage, photoSchema } from "./media";
 import { contrastRatio, fonts, themes, type Brand, type Font, type Theme } from "./themes";
 
 const text = z.string().trim();
 const color = z.string().regex(/^#[\da-f]{6}$/i, "Use a six-digit hex color");
 
-const photoSchema = z.strictObject({ image: text.min(1), alt: text.min(1) });
 const serviceSchema = z.strictObject({
   headline: text.min(1).optional(),
   lead: text.min(1).optional(),
@@ -40,6 +38,11 @@ const siteSchema = z.strictObject({
     bio: text,
     disclosures: z.array(text.min(1)),
   }),
+  about: z.strictObject({
+    portrait: photoSchema.optional(),
+    story: text.min(1).optional(),
+    specialties: z.array(z.strictObject({ title: text.min(1), detail: text.min(1) })).max(4).optional(),
+  }).default({}),
   services: z.partialRecord(z.enum(serviceNames), serviceSchema).default({}),
   hero: z.strictObject({
     headline: text,
@@ -75,17 +78,14 @@ function parseSite() {
 
   const images = [
     { field: "hero", image: config.hero.image },
+    { field: "about.portrait", image: config.about.portrait?.image },
     ...serviceNames.flatMap((service) => (["hero", "detail"] as const).map((key) => ({
       field: `services.${service}.${key}`,
       image: config.services[service]?.[key]?.image,
     }))),
   ];
-  const publicDirectory = resolve("public");
   for (const { field, image } of images) {
-    if (!image) continue;
-    const imagePath = resolve(publicDirectory, "." + image);
-    if (!image.startsWith("/images/") || !imagePath.startsWith(resolve(publicDirectory, "images") + sep) ||
-        !/\.(webp|avif|jpe?g|png)$/i.test(imagePath) || !existsSync(imagePath)) {
+    if (image && !isPublicImage(image)) {
       issues.push(`Choose an approved WebP, AVIF, JPEG or PNG under public/images for ${field}.`);
     }
   }
@@ -103,6 +103,7 @@ export const site = parseSite();
 export const isCatalog = site.mode === "catalog";
 export const isIndexable = site.mode === "site" && site.indexable && process.env.SITE_PREVIEW !== "1";
 export type Profile = typeof site.profile;
+export type About = typeof site.about;
 
 export function brandFor(template: Theme, brand: Partial<Brand> = {}): Brand {
   return { ...themes[template].brand, ...brand };

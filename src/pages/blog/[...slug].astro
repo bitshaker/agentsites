@@ -3,44 +3,39 @@ import { render, type CollectionEntry } from "astro:content";
 import Page from "../../layouts/Page.astro";
 import RealtorShell from "../../components/RealtorShell.astro";
 import JournalIndex from "../../components/JournalIndex.astro";
-import { publicationDate, publishedPosts } from "../../lib/blog";
+import RealtorArticle from "../../components/RealtorArticle.astro";
+import { publishedPosts } from "../../lib/blog";
+import { realtorPath } from "../../lib/services";
 import { brandFor, isCatalog, site } from "../../lib/site";
 
 export async function getStaticPaths() {
   if (isCatalog) return [];
   const posts = await publishedPosts();
-  return posts.length ? [
-    { params: { slug: undefined }, props: { posts } },
+  return [
+    { params: { slug: undefined } },
     ...posts.map((post) => ({ params: { slug: post.id }, props: { post } })),
-  ] : [];
+  ];
 }
 
-const { post, posts } = Astro.props as { post?: CollectionEntry<"posts">; posts?: CollectionEntry<"posts">[] };
+const { post } = Astro.props as { post?: CollectionEntry<"posts"> };
 const { profile, hero, template } = site;
-const { title, description, publishedAt, sourceUrls } = post?.data ?? {
+const { title, description, publishedAt, sourceUrls, category, cover } = post?.data ?? {
   title: "Journal",
   description: `Real estate notes and guides from ${profile.name} in ${profile.market}.`,
   sourceUrls: [],
+  publishedAt: undefined,
+  category: undefined,
+  cover: undefined,
 };
 const Content = post ? (await render(post)).Content : undefined;
 ---
-<Page title={`${title} | ${profile.name}`} {description} image={hero.image} imageAlt={hero.alt} article={publishedAt}>
-  <RealtorShell {template} brand={brandFor(template, site.brand)} {profile}>
-    {posts && <JournalIndex {posts} />}
-    {Content && <div class="realtor-page">
-      <article>
-        <p class="realtor-kicker"><a href="/blog/">Journal</a></p>
-        <h1>{title}</h1>
-        <p class="realtor-intro">{description}</p>
-        <p>By {profile.name} · <time datetime={publishedAt!.toISOString()}>{publicationDate.format(publishedAt)}</time></p>
+<Page title={`${title} | ${profile.name}`} {description} image={cover?.image ?? hero.image} imageAlt={cover?.alt ?? hero.alt} article={publishedAt}>
+  <RealtorShell {template} brand={brandFor(template, site.brand)} {profile} page={post ? undefined : "journal"}>
+    {!post && <JournalIndex {profile} />}
+    {Content && (
+      <RealtorArticle {title} {description} {publishedAt} {sourceUrls} {category} {cover} author={profile.name} journalLink={realtorPath("journal")}>
         <Content />
-        {sourceUrls.length > 0 && (
-          <section class="realtor-sources" aria-label="Sources">
-            <h2>Sources</h2>
-            <ul>{sourceUrls.map((url) => <li><a href={url}>{url}</a></li>)}</ul>
-          </section>
-        )}
-      </article>
-    </div>}
+      </RealtorArticle>
+    )}
   </RealtorShell>
 </Page>

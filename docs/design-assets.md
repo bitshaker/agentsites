@@ -27,6 +27,28 @@ The four demo photos were generated with the built-in ImageGen tool and exported
 
 > Single realistic high-end real-estate editorial photo for a home seller page, landscape 3:2. A professionally prepared but lived-in living room, tactile cream linen sofa, oval walnut table, cut olive branches, stone hearth, sandstone wall, huge partition of light from black-framed garden windows off right. Camera diagonal from standing height, visually dimensional, precise shadow and restrained warm neutral palette. Bright calm daytime counterpoint to a dark cinematic house exterior, sophisticated authentic property photography. No people, logos or text.
 
+## Demo realtor portraits
+
+The original prompts below were used with the built-in ImageGen tool. The portraits depict fictional people. A realtor site can use an approved portrait from its site config.
+
+### Dwell
+
+[dwell-portrait.webp](../examples/images/dwell-portrait.webp)
+
+> Photorealistic vertical 4:5 editorial portrait of Morgan Hayes, a fictional Scottsdale real estate adviser, mid-40s woman with shoulder-length dark chestnut hair and a genuine quiet smile. Three-quarter length, leaning lightly against a warm adobe wall with a glimpse of sculptural desert planting and rough travertine. She wears a relaxed sand linen jacket over an ivory blouse, no chunky accessories. Contemporary shelter magazine portrait, warm ochre shadows, tan and cream tones, polished and approachable rather than corporate, natural skin texture, direct friendly eye contact, face near the upper middle with generous headroom. Only one person. No writing, no logos, no watermark.
+
+### Juniper
+
+[juniper-portrait.webp](../examples/images/juniper-portrait.webp)
+
+> Photorealistic vertical 4:5 environmental portrait of Claire Bennett, a fictional Cape Cod real estate adviser, a mid-40s woman with a chin-length light brown bob and a relaxed genuine smile. Three-quarter length outside a weathered cedar-shingle house in a light blue oxford shirt and oatmeal knit, a subtle out-of-focus hydrangea at the lower edge. Soft bright coastal overcast and natural tones, high-end local editorial photography, personable, understated, lifelike skin texture, eye contact, keep her face near the upper middle with generous headroom. Only one person. No writing, no logos, no watermark.
+
+### Form
+
+[form-portrait.webp](../examples/images/form-portrait.webp)
+
+> Photorealistic vertical 4:5 urban editorial portrait of Jordan Reed, a fictional Brooklyn real estate adviser, a Black man around 40 with short natural hair and a warm self-assured expression, three-quarter length on the stoop of an old New York brownstone, wearing a charcoal unstructured jacket over a dark crew neck. Black wrought iron, red-brown brick, a wash of indirect city daylight. Contemporary independent magazine, sharp but relaxed, realistic skin texture and natural stance, face in the upper middle with headroom, one person. No writing, logos or watermark.
+
 ## Southern California template photography
 
 The Grove and Tide demo assets were generated with the built-in ImageGen tool and exported as WebP. Each catalog thumbnail uses a smaller version of its hero photo.

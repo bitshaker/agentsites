@@ -1,6 +1,5 @@
 ---
 import "../styles/realtor.css";
-import { publishedPosts } from "../lib/blog";
 import { realtorPath, type RealtorPage } from "../lib/services";
 import { brandVariables, type Profile } from "../lib/site";
 import { buttonText, type Brand, type Theme } from "../lib/themes";
@@ -16,12 +15,12 @@ interface Props {
 
 const { template, brand, profile, demo, page } = Astro.props;
 const homeLink = realtorPath("home", demo);
-const journalLink = demo ? homeLink + "#journal" : "/blog/";
-const showJournal = !!demo || (await publishedPosts()).length > 0;
-const audience = [["buyers", "Buy"], ["sellers", "Sell"]] as const;
+const navigation = [["buyers", "Buy"], ["sellers", "Sell"], ["about", "About"], ["journal", "Journal"]] as const;
+const servicePage = page === "buyers" || page === "sellers";
+const inlineContact = servicePage || page === "home" || page === "about";
 ---
 <div
-  class:list={["realtor", "realtor-" + template, page && page !== "home" && "realtor-service"]}
+  class:list={["realtor", "realtor-" + template, servicePage && "realtor-service"]}
   id="top"
   style={{ ...brandVariables(brand), "--site-button-ink": buttonText(brand.accent) }}
 >
@@ -29,13 +28,11 @@ const audience = [["buyers", "Buy"], ["sellers", "Sell"]] as const;
   <header class="realtor-header">
     <a class="realtor-wordmark" href={homeLink} data-preview-name>{profile.name}</a>
     <nav aria-label="Primary">
-      {audience.map(([service, label]) => (
-        <a href={realtorPath(service, demo)} aria-current={page === service ? "page" : undefined}>{label}</a>
+      {navigation.map(([section, label]) => (
+        <a href={realtorPath(section, demo)} aria-current={page === section ? "page" : undefined}>{label}</a>
       ))}
-      <a class="realtor-nav-secondary" href={homeLink + "#about"}>About</a>
-      {showJournal && <a class="realtor-nav-secondary" href={journalLink}>Journal</a>}
     </nav>
-    <CallLink class="realtor-header-contact" name={profile.name} phone={profile.phone} preview={!!demo} compact />
+    <CallLink class="realtor-header-contact" name={profile.name} phone={profile.phone} preview={!!demo} previewHref={inlineContact ? undefined : homeLink + "#contact"} compact />
   </header>
   <main id="main-content"><slot /></main>
   <footer class="realtor-footer">
@@ -45,8 +42,8 @@ const audience = [["buyers", "Buy"], ["sellers", "Sell"]] as const;
       <nav aria-label="Footer">
         <a href={realtorPath("buyers", demo)}>Buying</a>
         <a href={realtorPath("sellers", demo)}>Selling</a>
-        <a href={homeLink + "#about"}>About</a>
-        {showJournal && <a href={journalLink}>Journal</a>}
+        <a href={realtorPath("about", demo)}>About</a>
+        <a href={realtorPath("journal", demo)}>Journal</a>
       </nav>
     </div>
     <div class="realtor-footer-details">
