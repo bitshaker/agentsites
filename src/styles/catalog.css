@@ -117,6 +117,7 @@
 .swatches { display: flex; padding-top: .13rem; }
 .swatches span { width: 18px; height: 18px; border: 1.5px solid white; outline: 1px solid #dfe4d6; border-radius: 50%; margin-left: -2px; }
 .studio-action { width: 100%; }
+.studio-handoff { padding: 0 1rem 1rem; }
 .customize-pane fieldset { min-width: 0; padding: 0; border: none; margin: 0 0 1rem; }
 .customize-pane legend, .form-field { padding: 0; font-size: .87rem; font-weight: 700; color: var(--ink); }
 .color-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; margin-top: .45rem; }
