@@ -8,6 +8,7 @@ import RealtorImage from "./RealtorImage.astro";
 const initial = themes.dwell;
 const initialPath = realtorPath("home", "dwell");
 const starterPath = sitePath("/download/agent-sites-starter.zip");
+const grokBotUrl = "https://x.ai/bot/06yESqR0_9lyObeIWJFas";
 const templateList = Object.entries(themes);
 const steps = [
   { icon: "layout", title: "Choose a starting point", detail: "Compare the layouts on desktop and mobile, then tune the colors and typography to suit your brand." },
@@ -149,6 +150,9 @@ const steps = [
               <button type="button" class="action action-primary studio-action" data-open-prompt>Get my setup prompt</button>
               <button type="button" class="text-button" data-reset-brand>Reset template styling</button>
             </form>
+            <div class="studio-handoff">
+              <a class="action action-outline studio-action" href={grokBotUrl} target="_blank" rel="noopener">Open Agent Sites in Grok Bot</a>
+            </div>
           </aside>
         </div>
       </div>
@@ -186,7 +190,7 @@ const steps = [
     <div class="dialog-heading">
       <div>
         <h2 id="prompt-title">Set up with your agent</h2>
-        <p>Open the Astro starter in an agent with workspace access and paste this prompt. Your current design choices are included.</p>
+        <p>Copy your design choices and paste them into Agent Sites in Grok Bot. If you use another coding agent, open the Astro starter there first.</p>
       </div>
       <form method="dialog"><button type="submit" class="close-dialog" aria-label="Close setup prompt">×</button></form>
     </div>
@@ -194,6 +198,7 @@ const steps = [
     <p class="field-note" data-copy-status role="status"></p>
     <div class="dialog-actions">
       <button type="button" class="action action-primary" data-copy-prompt>Copy setup prompt</button>
+      <a class="action action-outline" href={grokBotUrl} target="_blank" rel="noopener">Open Agent Sites in Grok Bot</a>
       <button type="button" class="action action-outline" data-download-prompt>Download prompt</button>
       <a href={starterPath} download>Download Astro starter</a>
     </div>

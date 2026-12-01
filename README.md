@@ -2,9 +2,9 @@
 
 One Astro starter for independent real estate websites. The catalog includes five responsive designs and gives each realtor a personalized prompt for the agent that will manage their site.
 
-**[Open the live template chooser](https://bitshaker.github.io/agentsites/#templates)** · [Download the Astro starter ZIP](https://bitshaker.github.io/agentsites/download/agent-sites-starter.zip)
+**[Open the live template chooser](https://bitshaker.github.io/agentsites/#templates)** · [Open Agent Sites in Grok Bot](https://x.ai/bot/06yESqR0_9lyObeIWJFas) · [Download the Astro starter ZIP](https://bitshaker.github.io/agentsites/download/agent-sites-starter.zip)
 
-Preview all five templates, customize the styling, and download your personalized setup prompt to use with the starter ZIP.
+Preview all five templates and customize the styling. Copy your setup prompt into Agent Sites in Grok Bot for help launching, maintaining, and growing your site. You can also use the prompt and starter ZIP with another coding agent.
 
 ## Start locally
 
