@@ -1,9 +1,12 @@
 ---
 import "../styles/catalog.css";
+import { sitePath } from "../lib/paths";
 import { fonts, themes } from "../lib/themes";
-import { servicePhotos } from "../lib/services";
+import { realtorPath, servicePhotos } from "../lib/services";
 
 const initial = themes.dwell;
+const initialPath = realtorPath("home", "dwell");
+const starterPath = sitePath("/download/agent-sites-starter.zip");
 const templateList = Object.entries(themes);
 const steps = [
   { icon: "layout", title: "Choose a starting point", detail: "Compare the layouts on desktop and mobile, then tune the colors and typography to suit your brand." },
@@ -14,7 +17,7 @@ const steps = [
 <div class="catalog">
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="catalog-logo" href="/" aria-label="Agent Sites home">
+      <a class="catalog-logo" href={sitePath("/")} aria-label="Agent Sites home">
         <span class="logo-mark" aria-hidden="true"><i></i></span>
         <span>Agent<span>Sites</span></span>
       </a>
@@ -40,11 +43,11 @@ const steps = [
         </div>
         <div class="intro-gallery" aria-label="Preview the buyer and seller pages">
           <a class="intro-photo intro-photo-buyers" href="#templates" data-featured-page="buyers">
-            <div><img src={servicePhotos.buyers.hero.image} alt="" fetchpriority="high" /></div>
+            <div><img src={sitePath(servicePhotos.buyers.hero.image)} alt="" fetchpriority="high" /></div>
             <span>Buyer page</span>
           </a>
           <a class="intro-photo intro-photo-sellers" href="#templates" data-featured-page="sellers">
-            <div><img src={servicePhotos.sellers.hero.image} alt="" /></div>
+            <div><img src={sitePath(servicePhotos.sellers.hero.image)} alt="" /></div>
             <span>Seller page</span>
           </a>
         </div>
@@ -79,13 +82,13 @@ const steps = [
                   <span class="address-pill"><i></i><span data-preview-address-label>dwell.agent</span></span>
                 </div>
                 <div class="frame-viewport" data-frame-viewport>
-                  <iframe src="/demo/dwell/" title="Dwell website preview" data-preview-frame></iframe>
+                  <iframe src={initialPath} title="Dwell website preview" data-preview-frame></iframe>
                 </div>
               </div>
             </div>
             <div class="preview-caption">
               <span><span class="live-dot" aria-hidden="true"></span> <span data-preview-caption>Live desktop preview</span></span>
-              <a href="/demo/dwell/" target="_blank" rel="noopener" data-open-preview>Open original demo <span class="icon icon-external" aria-hidden="true"></span></a>
+              <a href={initialPath} target="_blank" rel="noopener" data-open-preview>Open original demo <span class="icon icon-external" aria-hidden="true"></span></a>
             </div>
           </div>
           <aside class="studio-controls" aria-label="Design controls">
@@ -97,7 +100,7 @@ const steps = [
               <div class="theme-list" role="group" aria-label="Choose a template">
                 {templateList.map(([id, theme], index) => (
                   <button type="button" class="theme-option" data-template={id} aria-pressed={index === 0 ? "true" : "false"}>
-                    <img src={`/demo-assets/${id}-thumb.webp`} width="72" height="52" alt="" loading="lazy" />
+                    <img src={sitePath(`/demo-assets/${id}-thumb.webp`)} width="72" height="52" alt="" loading="lazy" />
                     <span><strong>{theme.name}</strong><small>{theme.style}</small></span>
                     <span class="radio-mark" aria-hidden="true"></span>
                   </button>
@@ -163,18 +166,18 @@ const steps = [
       </div>
       <div class="setup-actions">
         <button class="action action-primary" data-open-prompt>Get setup prompt</button>
-        <a class="action action-outline" href="/download/agent-sites-starter.zip" download>Download Astro starter</a>
+        <a class="action action-outline" href={starterPath} download>Download Astro starter</a>
       </div>
     </section>
   </main>
 
   <footer class="catalog-footer">
     <div class="wrap">
-      <a class="catalog-logo" href="/" aria-label="Agent Sites home">
+      <a class="catalog-logo" href={sitePath("/")} aria-label="Agent Sites home">
         <span class="logo-mark" aria-hidden="true"><i></i></span>
         <span>Agent<span>Sites</span></span>
       </a>
-      <a href="/download/agent-sites-starter.zip" download>Astro starter</a>
+      <a href={starterPath} download>Astro starter</a>
     </div>
   </footer>
 
@@ -191,7 +194,7 @@ const steps = [
     <div class="dialog-actions">
       <button type="button" class="action action-primary" data-copy-prompt>Copy setup prompt</button>
       <button type="button" class="action action-outline" data-download-prompt>Download prompt</button>
-      <a href="/download/agent-sites-starter.zip" download>Download Astro starter</a>
+      <a href={starterPath} download>Download Astro starter</a>
     </div>
   </dialog>
 </div>

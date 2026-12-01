@@ -1,3 +1,4 @@
+import { sitePath } from "./paths";
 import type { Theme } from "./themes";
 
 export const serviceNames = ["buyers", "sellers"] as const;
@@ -6,7 +7,7 @@ export type RealtorPage = "home" | Service;
 export type Photo = { image: string; alt: string };
 
 export function realtorPath(page: RealtorPage, demo?: Theme) {
-  const root = demo ? `/demo/${demo}/` : "/";
+  const root = sitePath(demo ? `/demo/${demo}/` : "/");
   return page === "home" ? root : `${root}${page}/`;
 }
 

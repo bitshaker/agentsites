@@ -7,10 +7,16 @@ const { mode, indexable, siteUrl } = JSON.parse(
 );
 const indexing = mode === "site" && indexable && process.env.SITE_PREVIEW !== "1";
 
+const catalogOrigin = process.env.PAGES_CATALOG_ORIGIN;
+if (catalogOrigin && mode !== "catalog") {
+  throw new Error("GitHub Pages publishes the template catalog. Set mode to catalog for this deployment.");
+}
+
 export default defineConfig({
   output: "static",
   devToolbar: { enabled: false },
   trailingSlash: "always",
-  site: siteUrl || undefined,
+  site: catalogOrigin || siteUrl || undefined,
+  base: catalogOrigin ? process.env.PAGES_CATALOG_BASE : undefined,
   integrations: indexing ? [sitemap()] : [],
 });

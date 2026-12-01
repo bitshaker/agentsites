@@ -2,6 +2,10 @@
 
 One Astro starter for independent real estate websites. The catalog includes five responsive designs and gives each realtor a personalized prompt for the agent that will manage their site.
 
+**[Open the live template chooser](https://bitshaker.github.io/agentsites/#templates)** · [Download the Astro starter ZIP](https://bitshaker.github.io/agentsites/download/agent-sites-starter.zip)
+
+Preview all five templates, customize the styling, and download your personalized setup prompt to use with the starter ZIP.
+
 ## Start locally
 
 Use Node.js 24 and npm.

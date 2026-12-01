@@ -1,3 +1,5 @@
+import { unzipSync } from "fflate";
+
 const [canonicalInput, aliasInput] = process.argv.slice(2);
 
 function httpsOrigin(input) {
@@ -14,8 +16,38 @@ async function read(url) {
   return { text: await response.text(), headers: response.headers };
 }
 
+async function verifyCatalog(input) {
+  const url = new URL(input);
+  if (url.protocol !== "https:" || !url.pathname.endsWith("/") ||
+      url.search || url.hash || url.username || url.password) {
+    throw new Error("Supply the HTTPS catalog URL with a trailing slash.");
+  }
+
+  const { text: page } = await read(url);
+  const templates = [...new Set([...page.matchAll(/data-template="([a-z0-9-]+)"/g)].map((match) => match[1]))];
+  const download = new URL("download/agent-sites-starter.zip", url);
+  if (!templates.length || !page.includes(`href="${download.pathname}"`)) {
+    throw new Error("The catalog is missing template choices or the starter download.");
+  }
+
+  await Promise.all(templates.map(async (id) => {
+    const home = new URL(`demo/${id}/`, url);
+    const { text } = await read(home);
+    if (!text.includes(`realtor-${id}`)) throw new Error(`${home} did not render its template.`);
+  }));
+
+  const response = await fetch(download, { redirect: "error", signal: AbortSignal.timeout(15_000) });
+  if (!response.ok) throw new Error(`${download} returned HTTP ${response.status}.`);
+  const archive = unzipSync(new Uint8Array(await response.arrayBuffer()));
+  for (const file of ["site.config.json", "package.json", ...templates.map((id) => `examples/images/${id}.webp`)]) {
+    if (!archive[`agent-sites/${file}`]) throw new Error(`The starter ZIP is missing ${file}.`);
+  }
+  console.log(`Verified the catalog, ${templates.length} template previews, and the starter ZIP at ${url.href}.`);
+}
+
 async function main() {
   if (!canonicalInput) throw new Error("Usage: npm run verify:live -- https://your-domain.com [https://www.your-domain.com]");
+  if (aliasInput === "--catalog") return verifyCatalog(canonicalInput);
   const origin = httpsOrigin(canonicalInput);
   const [{ text: page, headers }, { text: robots }, { text: sitemap }] = await Promise.all([
     read(origin), read(new URL("/robots.txt", origin)), read(new URL("/sitemap-index.xml", origin)),

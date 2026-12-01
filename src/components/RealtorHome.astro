@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../lib/paths";
 import { publishedPosts, publicationDate } from "../lib/blog";
 import { realtorPath, serviceCard, serviceNames, type Photo, type ServiceOverrides } from "../lib/services";
 import type { Profile } from "../lib/site";
@@ -19,7 +20,7 @@ const call = { name: profile.name, phone: profile.phone, preview: !!demo };
 ---
 <section class="realtor-hero" aria-labelledby="realtor-hero-title">
   <div class="realtor-hero-media photo-window">
-    <img src={hero.image} alt={hero.alt} fetchpriority="high" decoding="async" />
+    <img src={sitePath(hero.image)} alt={hero.alt} fetchpriority="high" decoding="async" />
   </div>
   <div class="realtor-hero-inner">
     <p class="realtor-kicker" data-preview-market>{profile.market}</p>
@@ -37,7 +38,7 @@ const call = { name: profile.name, phone: profile.phone, preview: !!demo };
       return (
         <a class:list={["home-path", `home-path-${service}`, card.photo && "home-path-photo"]} href={realtorPath(service, demo)}>
           {card.photo && (
-            <div class="home-path-image"><img src={card.photo.image} alt="" loading="lazy" decoding="async" /></div>
+            <div class="home-path-image"><img src={sitePath(card.photo.image)} alt="" loading="lazy" decoding="async" /></div>
           )}
           <div class="home-path-copy">
             <span class="realtor-kicker">{card.label}</span>
@@ -56,7 +57,7 @@ const call = { name: profile.name, phone: profile.phone, preview: !!demo };
     <h2>Meet <span data-preview-name>{profile.name}</span></h2>
     <p>{profile.bio}</p>
   </div>
-  {portrait && <img class="home-about-image" src={portrait.image} alt={portrait.alt} loading="lazy" decoding="async" />}
+  {portrait && <img class="home-about-image" src={sitePath(portrait.image)} alt={portrait.alt} loading="lazy" decoding="async" />}
 </section>
 {(demo || posts.length > 0) && (
   <section class="realtor-section realtor-journal" id="journal">

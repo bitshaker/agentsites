@@ -26,8 +26,9 @@ export function GET() {
   for (const file of [
     ".gitignore", ".nvmrc", "package.json", "package-lock.json", "astro.config.mjs", "tsconfig.json", "AGENTS.md", "README.md",
     "src/content.config.ts", "src/content/blog/first-buyer-consultation.md",
+    ".github/workflows/build.yml", ".github/workflows/live.yml",
   ]) include(file);
-  for (const directory of ["src/components", "src/layouts", "src/lib", "src/pages", "src/styles", "docs", "scripts", ".github/workflows"]) {
+  for (const directory of ["src/components", "src/layouts", "src/lib", "src/pages", "src/styles", "docs", "scripts"]) {
     includeDirectory(directory);
   }
   for (const asset of [
