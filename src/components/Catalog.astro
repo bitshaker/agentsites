@@ -63,9 +63,12 @@ const steps = [
             <h2 id="templates-title">Template studio</h2>
             <p>Explore the pages in each design.</p>
           </div>
-          <a class="action action-grok" href={grokBotUrl} target="_blank" rel="noopener">
-            Add to Grok Bot <span aria-hidden="true">↗</span>
-          </a>
+          <div class="grok-handoff">
+            <a class="action action-grok" href={grokBotUrl} target="_blank" rel="noopener" aria-describedby="grok-design-note">
+              Add to Grok Bot <span aria-hidden="true">↗</span>
+            </a>
+            <p id="grok-design-note" aria-live="polite" aria-atomic="true">When the bot asks, reply <strong data-grok-design>{initial.name}</strong>.</p>
+          </div>
         </div>
         <div class="preview-tools">
           <div class="page-toggle" aria-label="Preview page" role="group">
@@ -190,7 +193,7 @@ const steps = [
     <div class="dialog-heading">
       <div>
         <h2 id="prompt-title">Set up with your agent</h2>
-        <p>Copy your design choices and paste them into Agent Sites in Grok Bot. If you use another coding agent, open the Astro starter there first.</p>
+        <p>Tell Grok Bot the design name, or paste this prompt to include your custom settings. If you use another coding agent, open the Astro starter there first.</p>
       </div>
       <form method="dialog"><button type="submit" class="close-dialog" aria-label="Close setup prompt">×</button></form>
     </div>
@@ -220,6 +223,7 @@ const steps = [
   const copyStatus = document.querySelector<HTMLElement>("[data-copy-status]")!;
   const warning = document.querySelector<HTMLElement>("[data-contrast]")!;
   const openPreview = document.querySelector<HTMLAnchorElement>("[data-open-preview]")!;
+  const grokDesignName = document.querySelector<HTMLElement>("[data-grok-design]")!;
   let template: Theme = "dwell";
   let device = "desktop";
   let page: RealtorPage = "home";
@@ -302,6 +306,7 @@ const steps = [
       const next = button.dataset.template as Theme;
       if (next === template) return;
       template = next;
+      grokDesignName.textContent = themes[template].name;
       templateButtons.forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
       document.querySelector("[data-theme-description]")!.textContent = themes[template].description;
       selectPage(page);
