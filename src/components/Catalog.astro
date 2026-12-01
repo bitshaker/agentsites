@@ -63,16 +63,19 @@ const steps = [
             <h2 id="templates-title">Template studio</h2>
             <p>Explore the pages in each design.</p>
           </div>
-          <div class="preview-tools">
-            <div class="page-toggle" aria-label="Preview page" role="group">
-              {realtorPages.map((page) => (
-                <button type="button" data-demo-page={page} aria-pressed={page === "home" ? "true" : "false"}>{page[0].toUpperCase() + page.slice(1)}</button>
-              ))}
-            </div>
-            <div class="device-toggle" aria-label="Preview size" role="group">
-              <button type="button" data-device="desktop" aria-pressed="true"><span class="icon icon-desktop" aria-hidden="true"></span> Desktop</button>
-              <button type="button" data-device="mobile" aria-pressed="false"><span class="icon icon-mobile" aria-hidden="true"></span> Mobile</button>
-            </div>
+          <a class="action action-grok" href={grokBotUrl} target="_blank" rel="noopener">
+            Add to Grok Bot <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="preview-tools">
+          <div class="page-toggle" aria-label="Preview page" role="group">
+            {realtorPages.map((page) => (
+              <button type="button" data-demo-page={page} aria-pressed={page === "home" ? "true" : "false"}>{page[0].toUpperCase() + page.slice(1)}</button>
+            ))}
+          </div>
+          <div class="device-toggle" aria-label="Preview size" role="group">
+            <button type="button" data-device="desktop" aria-pressed="true"><span class="icon icon-desktop" aria-hidden="true"></span> Desktop</button>
+            <button type="button" data-device="mobile" aria-pressed="false"><span class="icon icon-mobile" aria-hidden="true"></span> Mobile</button>
           </div>
         </div>
         <div class="studio-grid">
@@ -150,9 +153,6 @@ const steps = [
               <button type="button" class="action action-primary studio-action" data-open-prompt>Get my setup prompt</button>
               <button type="button" class="text-button" data-reset-brand>Reset template styling</button>
             </form>
-            <div class="studio-handoff">
-              <a class="action action-outline studio-action" href={grokBotUrl} target="_blank" rel="noopener">Open Agent Sites in Grok Bot</a>
-            </div>
           </aside>
         </div>
       </div>
@@ -198,7 +198,9 @@ const steps = [
     <p class="field-note" data-copy-status role="status"></p>
     <div class="dialog-actions">
       <button type="button" class="action action-primary" data-copy-prompt>Copy setup prompt</button>
-      <a class="action action-outline" href={grokBotUrl} target="_blank" rel="noopener">Open Agent Sites in Grok Bot</a>
+      <a class="action action-grok" href={grokBotUrl} target="_blank" rel="noopener">
+        Add to Grok Bot <span aria-hidden="true">↗</span>
+      </a>
       <button type="button" class="action action-outline" data-download-prompt>Download prompt</button>
       <a href={starterPath} download>Download Astro starter</a>
     </div>
