@@ -1,0 +1,21 @@
+---
+import { type CollectionEntry } from "astro:content";
+import { publicationDate } from "../lib/blog";
+import { site } from "../lib/site";
+
+const { posts } = Astro.props as { posts: CollectionEntry<"posts">[] };
+const { profile } = site;
+---
+    <div class="realtor-page">
+      <p class="realtor-kicker">{profile.market}</p>
+      <h1>Journal</h1>
+      <div class="realtor-post-grid">
+          {posts.map(({ id, data }) => (
+            <article>
+              <time datetime={data.publishedAt!.toISOString()}>{publicationDate.format(data.publishedAt)}</time>
+              <h2><a href={`/blog/${id}/`}>{data.title}</a></h2>
+              <p>{data.description}</p>
+            </article>
+          ))}
+      </div>
+    </div>

@@ -1,0 +1,72 @@
+.realtor {
+  background: var(--site-bg);
+  color: var(--site-ink);
+  font-family: "DM Sans Variable", sans-serif;
+  min-height: 100vh;
+  overflow-wrap: anywhere;
+}
+.realtor h1, .realtor h2, .realtor h3 { font-family: var(--site-display); line-height: 1.02; font-weight: 450; margin: 0; }
+.realtor p { line-height: 1.55; margin: 0; }
+.realtor-header { min-height: 74px; padding: .9rem clamp(1.2rem, 5vw, 5rem); display: flex; align-items: center; gap: 2.25rem; }
+.realtor-wordmark { font-family: var(--site-display); font-size: clamp(1.35rem, 3vw, 1.95rem); font-weight: 550; text-decoration: none; margin-right: auto; line-height: 1.05; min-width: 0; }
+.realtor-header nav { display: flex; gap: 1.6rem; }
+.realtor-header nav a { text-decoration: none; }
+.realtor-header nav a:hover { text-decoration: underline; }
+.realtor-header-contact { text-decoration: none; border: 1px solid currentColor; padding: .55rem .9rem; text-align: center; font-size: .88rem; font-weight: 600; flex-shrink: 0; }
+.realtor-header-contact:hover { background: var(--site-accent); color: var(--site-button-ink); border-color: var(--site-accent); }
+.realtor-hero { display: grid; min-height: min(640px, 73vh); position: relative; }
+.realtor-hero-inner { padding: clamp(3.2rem, 8vw, 8rem) clamp(1.4rem, 7vw, 8rem); z-index: 1; align-self: center; }
+.realtor-hero h1 { font-size: clamp(3.1rem, 8.8vw, 8.25rem); max-width: 11ch; margin: .85rem 0 1.05rem; letter-spacing: -.045em; text-wrap: balance; }
+.realtor-hero p:not(.realtor-kicker) { max-width: 33ch; font-size: clamp(1rem, 2vw, 1.28rem); }
+.realtor-kicker { text-transform: uppercase; letter-spacing: .17em; font-weight: 680; font-size: .78rem; }
+.realtor-button { display: inline-flex; min-height: 45px; align-items: center; margin-top: 1.55rem; background: var(--site-accent); color: var(--site-button-ink); border: 1px solid var(--site-accent); padding: .6rem 1.2rem; font-size: .92rem; font-weight: 650; text-decoration: none; }
+.realtor-button:hover { box-shadow: inset 0 0 0 2px currentColor; }
+.realtor-hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.realtor-dwell .realtor-hero { color: white; background: #302a2e; }
+.realtor-dwell .realtor-hero-inner { max-width: 60rem; padding-top: 4.3rem; padding-bottom: 4.3rem; }
+.realtor-dwell .realtor-hero-media { position: absolute; inset: 0; }
+.realtor-dwell .realtor-hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #100b0bf2, #100b0b9c 44%, #100b0b1c 85%); }
+.realtor-dwell .realtor-hero-media img { object-position: 54% 54%; }
+.realtor-dwell .realtor-button { border-color: color-mix(in srgb, var(--site-accent), white 35%); }
+.realtor-juniper .realtor-hero { grid-template-columns: 1fr 1fr; }
+.realtor-juniper .realtor-hero-media { grid-column: 2; grid-row: 1; min-height: 100%; }
+.realtor-juniper .realtor-hero-inner { grid-column: 1; grid-row: 1; padding-inline: clamp(1.4rem, 5.5vw, 7rem); }
+.realtor-juniper .realtor-hero h1 { font-size: clamp(2.9rem, 6.7vw, 6.8rem); }
+.realtor-form .realtor-hero { margin: 0 clamp(1.2rem, 5vw, 5rem); grid-template-columns: 1fr 1fr; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+.realtor-form .realtor-hero-inner { grid-column: 1; grid-row: 1; padding-left: 0; padding-right: clamp(1rem, 4vw, 4rem); }
+.realtor-form .realtor-hero-media { grid-column: 2; grid-row: 1; padding: 1.15rem 0 1.15rem 1.15rem; border-left: 1px solid currentColor; }
+.realtor-form .realtor-hero h1 { font-size: clamp(2.7rem, 7vw, 7.15rem); font-weight: 800; letter-spacing: -.075em; }
+.realtor-section { padding: clamp(3rem, 8vw, 7rem) clamp(1.4rem, 7vw, 8rem); border-bottom: 1px solid color-mix(in srgb, var(--site-ink) 20%, transparent); }
+.realtor-section h2, .realtor-page h1 { font-size: clamp(2rem, 5.6vw, 4.45rem); margin: .6rem 0 1.05rem; letter-spacing: -.04em; }
+.realtor-section > p:last-child { max-width: 60ch; }
+.realtor-contact { background: color-mix(in srgb, var(--site-bg), var(--site-ink) 6%); }
+.realtor-contact-links { display: grid; justify-items: start; gap: .5rem; }
+.realtor-footer { padding: 2rem clamp(1.4rem, 7vw, 8rem); display: flex; justify-content: space-between; gap: 1.5rem; }
+.realtor-footer p { font-size: .88rem; }
+.realtor-footer-details { text-align: right; }
+.realtor-page { max-width: 68rem; padding: clamp(3.2rem, 7vw, 7rem) clamp(1.4rem, 7vw, 6rem); min-height: 50vh; margin-inline: auto; }
+.realtor-page article { max-width: 67ch; }
+.realtor-page article h2 { font-size: 1.9rem; margin: 2.2rem 0 .7rem; }
+.realtor-page article p + p { margin-top: 1rem; }
+.realtor-intro { font-size: 1.2rem; margin-bottom: 2rem !important; }
+.realtor-post-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); column-gap: 1.5rem; }
+.realtor-post-grid article { padding: 1.15rem 0; border-bottom: 1px solid currentColor; }
+.realtor-post-grid time { font-size: .88rem; }
+.realtor-post-grid h2, .realtor-post-grid h3 { font-size: 1.6rem; margin: .45rem 0; }
+.realtor-sources { margin-top: 2rem; }
+
+@media (max-width: 650px) {
+  .realtor-header { min-height: 66px; gap: .7rem; }
+  .realtor-header nav { display: none; }
+  .realtor-header-contact { padding: .5rem .65rem; }
+  .realtor-hero { min-height: 540px; align-items: end; }
+  .realtor-hero-inner, .realtor-dwell .realtor-hero-inner { align-self: end; padding: 2.5rem 1.35rem; }
+  .realtor-dwell .realtor-hero-media::after { background: linear-gradient(0deg, #100b0bf2, #100b0b85 53%, #100b0b20 83%); }
+  .realtor-dwell .realtor-hero-media img { object-position: 67% center; }
+  .realtor-juniper .realtor-hero, .realtor-form .realtor-hero { grid-template-columns: 1fr; min-height: 0; }
+  .realtor-juniper .realtor-hero-media, .realtor-form .realtor-hero-media { grid-column: 1; grid-row: 2; height: 290px; }
+  .realtor-juniper .realtor-hero-inner, .realtor-form .realtor-hero-inner { grid-column: 1; grid-row: 1; }
+  .realtor-form .realtor-hero-media { padding: 0; border: 0; }
+  .realtor-footer { flex-direction: column; }
+  .realtor-footer-details { text-align: left; }
+}

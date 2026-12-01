@@ -1,0 +1,68 @@
+---
+import Page from "../../layouts/Page.astro";
+import RealtorShell from "../../components/RealtorShell.astro";
+import RealtorHome from "../../components/RealtorHome.astro";
+import { brandFor, isCatalog, type Profile } from "../../lib/site";
+import { themes, type Theme } from "../../lib/themes";
+
+export function getStaticPaths() {
+  return isCatalog ? Object.keys(themes).map((template) => ({ params: { template } })) : [];
+}
+
+const template = Astro.params.template as Theme;
+const theme = themes[template];
+const profile: Profile = {
+  name: theme.nameSample,
+  brokerage: "",
+  phone: "",
+  email: "",
+  address: "",
+  license: "",
+  market: theme.marketSample,
+  bio: "Buying or selling a home starts with a conversation. Tell me what matters to you and we’ll make a plan for your next move.",
+  disclosures: [],
+};
+---
+<Page title={`${theme.name} template preview`} description={theme.description} privatePage>
+  <RealtorShell {template} brand={brandFor(template)} {profile} preview>
+    <RealtorHome {profile} hero={theme.hero} preview />
+  </RealtorShell>
+</Page>
+<script>
+  import { contrastRatio, buttonText, fonts, type Brand } from "../../lib/themes";
+
+  const root = document.querySelector<HTMLElement>(".realtor");
+  const original = new Map<Element, string>();
+  const keys = ["name", "brokerage", "market", "license", "address", "phone", "email"] as const;
+  for (const key of keys) {
+    document.querySelectorAll(`[data-preview-${key}]`).forEach((element) => original.set(element, element.textContent ?? ""));
+  }
+
+  window.addEventListener("message", (event) => {
+    if (event.origin !== window.location.origin || event.source !== window.parent || event.data?.type !== "agent-sites-preview" || !root) return;
+    const { brand, profile } = event.data as { brand: Brand; profile: Record<string, string> };
+    if (!brand || !profile || ![brand.background, brand.ink, brand.accent].every(
+      (value) => typeof value === "string" && /^#[\da-f]{6}$/i.test(value),
+    ) || !Object.hasOwn(fonts, brand.font)) return;
+
+    const ink = contrastRatio(brand.background, brand.ink) >= 4.5 ? brand.ink : buttonText(brand.background);
+    root.style.setProperty("--site-bg", brand.background);
+    root.style.setProperty("--site-ink", ink);
+    root.style.setProperty("--site-accent", brand.accent);
+    root.style.setProperty("--site-button-ink", buttonText(brand.accent));
+    root.style.setProperty("--site-display", fonts[brand.font].stack);
+
+    for (const key of keys) {
+      const value = typeof profile[key] === "string" ? profile[key].trim() : "";
+      document.querySelectorAll<HTMLElement>(`[data-preview-${key}]`).forEach((element) => {
+        element.textContent = (key === "license" && value ? `License ${value}` : value) || original.get(element) || "";
+        if (element instanceof HTMLAnchorElement && (key === "phone" || key === "email")) {
+          const destination = key === "phone" ? value.replace(/[^+\d]/g, "") : value;
+          element.hidden = !destination;
+          if (destination) element.href = (key === "phone" ? "tel:" : "mailto:") + destination;
+          else element.removeAttribute("href");
+        }
+      });
+    }
+  });
+</script>

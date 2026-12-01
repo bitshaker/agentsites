@@ -1,0 +1,18 @@
+# Editorial workflow
+
+Use the repository as the CMS. Business details live in `site.config.json`. Journal entries live in `src/content/blog/`.
+
+## Publish a journal article
+
+1. Gather a useful local question, first-hand details from the realtor, and primary sources. Verify market numbers, scope, dates, and citations. Send regulated or brokerage-sensitive claims for the realtor's review. Check that property images and listing details can be reused.
+2. Add Markdown with `title`, `description`, `status: draft`, and `sourceUrls` when used. Assume every file committed to a public repository can be read. Leave private client details outside Git.
+3. Ask the reviewer to approve the wording and evidence. To render a draft in a preview build, set it to `published` with an effective `publishedAt` date on a preview branch and use `SITE_PREVIEW=1 npm run build` locally. Check the route and links. Use a private share if the article is sensitive.
+4. After approval, land the publication change through the normal CI and release flow. Use a current date or schedule a build for a future publication date, since static output changes on each build. Confirm the live article renders, its title and description are descriptive, the canonical URL points to itself, and the sitemap includes it. Keep established slugs or configure permanent redirects.
+
+Astro writes metadata from the article and site config. Indexable builds get canonical links, Open Graph tags, a sitemap, and homepage identity data. Drafts and dated future posts have no public route. Catalog and staging pages emit `noindex`. Give crawlers access to a page if you want them to read a noindex tag. [Google robots directives](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
+
+## Reusable maintenance prompt
+
+> Read AGENTS.md and check the site against its canonical domain. Inspect the latest build and search data I’ve connected. Propose one genuinely useful article or update based on a real client question or verified market change. Quote the dates and sources behind any numbers. Put the draft in a branch with a preview and summarize the changes. Publish only after my approval or an existing publication policy I gave you. Report the checked URL or the exact account access you’re missing.
+
+Measure indexing, impressions, useful traffic, and inquiries over time. Prefer a well-sourced neighborhood guide or useful process article with realtor input to batches of near-duplicate area pages. [Google guidance on generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content/)

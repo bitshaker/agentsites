@@ -1,0 +1,47 @@
+---
+import "../styles/realtor.css";
+import { publishedPosts } from "../lib/blog";
+import { brandVariables, type Profile } from "../lib/site";
+import { buttonText, type Brand, type Theme } from "../lib/themes";
+
+interface Props {
+  template: Theme;
+  brand: Brand;
+  profile: Profile;
+  preview?: boolean;
+}
+
+const { template, brand, profile, preview = false } = Astro.props;
+const homeLink = preview ? "#top" : "/";
+const journalLink = preview ? "#journal" : "/blog/";
+const contactLink = preview ? "#contact" : "/#contact";
+const showJournal = preview || (await publishedPosts()).length > 0;
+---
+<div
+  class:list={["realtor", "realtor-" + template]}
+  id="top"
+  style={{ ...brandVariables(brand), "--site-button-ink": buttonText(brand.accent) }}
+>
+  <header class="realtor-header">
+    <a class="realtor-wordmark" href={homeLink} data-preview-name>{profile.name}</a>
+    <nav aria-label="Primary">
+      <a href={preview ? "#about" : "/#about"}>About</a>
+      {showJournal && <a href={journalLink}>Journal</a>}
+    </nav>
+    <a class="realtor-header-contact" href={contactLink}>Get in touch</a>
+  </header>
+  <main id="main-content"><slot /></main>
+  <footer class="realtor-footer">
+    <div>
+      <strong data-preview-name>{profile.name}</strong>
+      <p data-preview-brokerage>{profile.brokerage}</p>
+      {showJournal && <p><a href={journalLink}>Journal</a></p>}
+    </div>
+    <div class="realtor-footer-details">
+      {preview && <p>Illustrative template preview</p>}
+      <p data-preview-license>{profile.license && `License ${profile.license}`}</p>
+      <p data-preview-address>{profile.address}</p>
+      {profile.disclosures.map((disclosure) => <p>{disclosure}</p>)}
+    </div>
+  </footer>
+</div>

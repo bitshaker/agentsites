@@ -1,0 +1,30 @@
+---
+import Catalog from "../components/Catalog.astro";
+import RealtorShell from "../components/RealtorShell.astro";
+import RealtorHome from "../components/RealtorHome.astro";
+import Page from "../layouts/Page.astro";
+import { brandFor, isCatalog, site } from "../lib/site";
+
+const { profile, hero, template } = site;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: "Real estate agent",
+  worksFor: { "@type": "Organization", name: profile.brokerage },
+  telephone: profile.phone,
+  email: profile.email,
+  url: site.siteUrl,
+};
+---
+{isCatalog ? (
+  <Page title="Agent Sites | Real estate website templates" description="Preview and personalize three Astro templates for real estate agents. Create a setup prompt for your coding agent." privatePage>
+    <Catalog />
+  </Page>
+) : (
+  <Page title={`${profile.name} | Real Estate in ${profile.market}`} description={hero.summary} image={hero.image} imageAlt={hero.alt} {structuredData}>
+    <RealtorShell {template} brand={brandFor(template, site.brand)} {profile}>
+      <RealtorHome {profile} {hero} />
+    </RealtorShell>
+  </Page>
+)}
