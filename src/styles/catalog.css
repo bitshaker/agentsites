@@ -70,6 +70,8 @@
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: .9rem; }
 .section-head h2, .setup-section h2, .dialog-heading h2 { margin: 0; font-family: "Manrope Variable", sans-serif; font-size: clamp(1.6rem, 2.4vw, 2.12rem); letter-spacing: -.07em; font-weight: 820; line-height: 1.15; }
 .section-head p { margin: .35rem 0 0; font-size: .98rem; color: var(--muted); }
+.grok-handoff { display: grid; justify-items: end; gap: .35rem; text-align: end; }
+.grok-handoff p { margin: 0; font-size: .84rem; }
 .preview-tools { display: flex; flex-wrap: wrap; justify-content: end; gap: .55rem; margin-bottom: .8rem; }
 .page-toggle, .device-toggle { display: flex; align-items: center; background: #e2e6d6; border: 1px solid #d8dfca; padding: 3px; border-radius: 9px; color: #455142; }
 .page-toggle button, .device-toggle button { border: 0; background: none; color: inherit; border-radius: 6px; min-height: 36px; padding: .35rem .77rem; display: flex; align-items: center; gap: .5rem; font-size: .86rem; font-weight: 700; }
@@ -181,6 +183,7 @@
 }
 @media (max-width: 460px) {
   .section-head { align-items: start; flex-direction: column; gap: .65rem; }
+  .grok-handoff { justify-items: start; text-align: start; }
   .preview-caption { padding: .55rem .65rem; font-size: .8rem; }
   .browser-bar { flex-basis: 27px; }
   .catalog-intro h1 { font-size: clamp(2.95rem, 12.35vw, 4rem); }
