@@ -35,7 +35,7 @@ export function GET() {
 
   const blankProfile = Object.fromEntries(Object.keys(site.profile).map((field) => [field, field === "disclosures" ? [] : ""]));
   files["agent-sites/site.config.json"] = strToU8(JSON.stringify({
-    ...site, mode: "catalog", indexable: false, siteUrl: "", template: "dwell", brand: {}, about: {}, services: {},
+    ...site, mode: "catalog", indexable: false, siteUrl: "", template: "dwell", brand: {}, about: {}, services: {}, seo: {},
     profile: blankProfile, hero: { headline: "", summary: "", image: "", alt: "" },
   }, null, 2) + "\n");
 

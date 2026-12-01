@@ -27,10 +27,10 @@ const about = demoAbout(template);
 ---
 <Page title={`${theme.name} ${copy?.label.toLowerCase() ?? page} preview`} description={copy?.lead ?? theme.description} privatePage>
   <RealtorShell {template} brand={brandFor(template)} {profile} demo={template} {page}>
-    {service && copy && <RealtorService {service} {copy} {profile} demo={template} />}
-    {page === "home" && <RealtorHome {profile} hero={theme.hero} demo={template} {about} />}
+    {service && copy && <RealtorService {template} {service} {copy} {profile} demo={template} />}
+    {page === "home" && <RealtorHome {template} {profile} hero={theme.hero} demo={template} {about} />}
     {page === "about" && <AboutPage {profile} {about} photo={theme.hero} demo={template} />}
     {page === "journal" && <JournalIndex {profile} demo={template} />}
   </RealtorShell>
+  <DemoPreview />
 </Page>
-<DemoPreview />

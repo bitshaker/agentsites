@@ -19,10 +19,14 @@ const posts = defineCollection({
     }).optional(),
     status: z.enum(["draft", "published"]).default("draft"),
     publishedAt: z.coerce.date().optional(),
+    updatedAt: z.coerce.date().optional(),
     sourceUrls: z.array(z.url()).default([]),
   }).refine((post) => post.status === "draft" || !!post.publishedAt, {
     path: ["publishedAt"],
     message: "Published posts require a publication date.",
+  }).refine(({ publishedAt, updatedAt }) => !publishedAt || !updatedAt || updatedAt >= publishedAt, {
+    path: ["updatedAt"],
+    message: "The update date must be on or after the publication date.",
   }),
 });
 const demoPosts = defineCollection({

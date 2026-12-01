@@ -1,6 +1,6 @@
 ---
-import { sitePath } from "../lib/paths";
 import CallLink from "./CallLink.astro";
+import RealtorImage from "./RealtorImage.astro";
 import type { Photo } from "../lib/services";
 import type { Profile } from "../lib/site";
 
@@ -8,7 +8,7 @@ const { profile, photo, preview } = Astro.props as { profile: Profile; photo: Ph
 ---
 <section id="contact" class="home-contact" aria-labelledby="home-contact-title">
   <div class="home-contact-photo" aria-hidden="true">
-    <img src={sitePath(photo.image)} alt="" loading="lazy" decoding="async" />
+    <RealtorImage {photo} sizes="100vw" decorative />
   </div>
   <div class="home-contact-layout realtor-width">
     <div class="home-contact-main">

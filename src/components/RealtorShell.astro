@@ -4,6 +4,7 @@ import { realtorPath, type RealtorPage } from "../lib/services";
 import { brandVariables, type Profile } from "../lib/site";
 import { buttonText, type Brand, type Theme } from "../lib/themes";
 import CallLink from "./CallLink.astro";
+import { phoneHref } from "../lib/phone";
 
 interface Props {
   template: Theme;
@@ -50,6 +51,12 @@ const inlineContact = servicePage || page === "home" || page === "about";
       {demo && <p>Illustrative template preview</p>}
       <p data-preview-license>{profile.license && `License ${profile.license}`}</p>
       <p data-preview-address>{profile.address}</p>
+      {!demo && (
+        <p class="realtor-footer-contact">
+          <a href={phoneHref(profile.phone)}>{profile.phone}</a>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </p>
+      )}
       {profile.disclosures.map((disclosure) => <p>{disclosure}</p>)}
     </div>
   </footer>

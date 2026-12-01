@@ -1,6 +1,6 @@
 ---
-import { sitePath } from "../lib/paths";
 import { publicationDate, type JournalEntry } from "../lib/blog";
+import RealtorImage from "./RealtorImage.astro";
 
 interface Props {
   entries: JournalEntry[];
@@ -20,7 +20,7 @@ const Heading = archive ? "h2" : "h3";
   {entries.map((entry, index) => (
     <article class:list={["home-journal-entry", featured && index === 0 && "home-journal-featured", entry.cover && "home-journal-illustrated"]}>
       <a href={entry.href}>
-        {entry.cover && <div class="home-journal-image"><img src={sitePath(entry.cover.image)} alt={entry.cover.alt} loading="lazy" decoding="async" /></div>}
+        {entry.cover && <div class="home-journal-image"><RealtorImage photo={entry.cover} sizes="(max-width: 650px) 90vw, 44vw" maxWidth={1280} /></div>}
         <div class="home-journal-copy">
           {(entry.category || entry.date) && (
             <div class="home-journal-meta">

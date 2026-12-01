@@ -1,26 +1,28 @@
 ---
-import { sitePath } from "../lib/paths";
 import "../styles/services.css";
 import CallLink from "./CallLink.astro";
+import RealtorImage from "./RealtorImage.astro";
 import { realtorPath, type Service, type servicePage } from "../lib/services";
 import type { Profile } from "../lib/site";
 import type { Theme } from "../lib/themes";
 
 interface Props {
+  template: Theme;
   service: Service;
   copy: ReturnType<typeof servicePage>;
   profile: Profile;
   demo?: Theme;
 }
 
-const { service, copy, profile, demo } = Astro.props;
+const { template, service, copy, profile, demo } = Astro.props;
 const call = { name: profile.name, phone: profile.phone, preview: !!demo };
 const alternate = service === "buyers" ? "sellers" : "buyers";
+const splitHero = service === "buyers" || template === "grove" || template === "tide";
 ---
 <div class:list={["service-page", `service-${service}`]}>
   <section class="service-hero" aria-labelledby="service-title" data-call-start>
     <div class="service-hero-image photo-window">
-      <img src={sitePath(copy.hero.image)} alt={copy.hero.alt} fetchpriority="high" decoding="async" />
+      <RealtorImage photo={copy.hero} sizes={splitHero ? "(max-width: 650px) 100vw, 55vw" : "100vw"} priority />
     </div>
     <div class="service-hero-copy">
       <p class="realtor-kicker">{copy.label} <span class="service-kicker-separator" aria-hidden="true"></span> <span data-preview-market>{profile.market}</span></p>
@@ -37,7 +39,7 @@ const alternate = service === "buyers" ? "sellers" : "buyers";
     </div>
     {copy.detail && (
       <figure class="service-detail">
-        <div class="photo-window"><img src={sitePath(copy.detail.image)} alt={copy.detail.alt} loading="lazy" decoding="async" /></div>
+        <div class="photo-window"><RealtorImage photo={copy.detail} sizes="(max-width: 650px) 90vw, 44vw" maxWidth={1280} /></div>
         <figcaption>{copy.guideTitle}</figcaption>
       </figure>
     )}

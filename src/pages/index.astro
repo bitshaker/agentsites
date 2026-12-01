@@ -4,28 +4,22 @@ import RealtorShell from "../components/RealtorShell.astro";
 import RealtorHome from "../components/RealtorHome.astro";
 import Page from "../layouts/Page.astro";
 import { brandFor, isCatalog, site } from "../lib/site";
+import { homeStructuredData, pageMetadata } from "../lib/seo";
 
 const { profile, hero, template } = site;
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  ...(site.about.portrait && site.siteUrl ? { image: new URL(site.about.portrait.image, site.siteUrl).href } : {}),
-  jobTitle: "Real estate agent",
-  worksFor: { "@type": "Organization", name: profile.brokerage },
-  telephone: profile.phone,
-  email: profile.email,
-  url: site.siteUrl,
-};
+const metadata = pageMetadata("home", {
+  title: `Real Estate in ${profile.market} | ${profile.name}`,
+  description: hero.summary,
+});
 ---
 {isCatalog ? (
   <Page title="Agent Sites | Real estate website templates" description="Preview and personalize Astro templates for real estate agents. Create a setup prompt for your coding agent." privatePage>
     <Catalog />
   </Page>
 ) : (
-  <Page title={`${profile.name} | Real Estate in ${profile.market}`} description={hero.summary} image={hero.image} imageAlt={hero.alt} {structuredData}>
+  <Page {...metadata} image={hero.image} imageAlt={hero.alt} structuredData={homeStructuredData()}>
     <RealtorShell {template} brand={brandFor(template, site.brand)} {profile} page="home">
-      <RealtorHome {profile} {hero} services={site.services} about={site.about} />
+      <RealtorHome {template} {profile} {hero} services={site.services} about={site.about} />
     </RealtorShell>
   </Page>
 )}

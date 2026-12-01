@@ -3,6 +3,7 @@ import "../styles/catalog.css";
 import { sitePath } from "../lib/paths";
 import { fonts, themes } from "../lib/themes";
 import { realtorPath, realtorPages, servicePhotos } from "../lib/services";
+import RealtorImage from "./RealtorImage.astro";
 
 const initial = themes.dwell;
 const initialPath = realtorPath("home", "dwell");
@@ -43,11 +44,11 @@ const steps = [
         </div>
         <div class="intro-gallery" aria-label="Preview the buyer and seller pages">
           <a class="intro-photo intro-photo-buyers" href="#templates" data-featured-page="buyers">
-            <div><img src={sitePath(servicePhotos.buyers.hero.image)} alt="" fetchpriority="high" /></div>
+            <div><RealtorImage photo={servicePhotos.buyers.hero} sizes="(max-width: 760px) 50vw, 25vw" maxWidth={960} priority decorative /></div>
             <span>Buyer page</span>
           </a>
           <a class="intro-photo intro-photo-sellers" href="#templates" data-featured-page="sellers">
-            <div><img src={sitePath(servicePhotos.sellers.hero.image)} alt="" /></div>
+            <div><RealtorImage photo={servicePhotos.sellers.hero} sizes="(max-width: 760px) 50vw, 25vw" maxWidth={960} decorative /></div>
             <span>Seller page</span>
           </a>
         </div>

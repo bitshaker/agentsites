@@ -1,6 +1,6 @@
 import { z } from "astro/zod";
 import configInput from "../../site.config.json";
-import { serviceNames } from "./services";
+import { realtorPages, serviceNames } from "./services";
 import { phoneHref } from "./phone";
 import { isPublicImage, photoSchema } from "./media";
 import { contrastRatio, fonts, themes, type Brand, type Font, type Theme } from "./themes";
@@ -44,6 +44,10 @@ const siteSchema = z.strictObject({
     specialties: z.array(z.strictObject({ title: text.min(1), detail: text.min(1) })).max(4).optional(),
   }).default({}),
   services: z.partialRecord(z.enum(serviceNames), serviceSchema).default({}),
+  seo: z.partialRecord(z.enum(realtorPages), z.strictObject({
+    title: text.min(1).optional(),
+    description: text.min(1).optional(),
+  })).default({}),
   hero: z.strictObject({
     headline: text,
     summary: text,

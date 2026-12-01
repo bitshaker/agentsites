@@ -1,15 +1,16 @@
 ---
-import { sitePath } from "../lib/paths";
 import "../styles/home-stories.css";
 import { realtorPath, serviceCard, serviceNames, type Photo, type ServiceOverrides } from "../lib/services";
 import type { About, Profile } from "../lib/site";
 import type { Theme } from "../lib/themes";
 import CallLink from "./CallLink.astro";
+import RealtorImage from "./RealtorImage.astro";
 import HomeAbout from "./HomeAbout.astro";
 import HomeJournal from "./HomeJournal.astro";
 import HomeContact from "./HomeContact.astro";
 
 interface Props {
+  template: Theme;
   profile: Profile;
   hero: Photo & { headline: string; summary: string };
   demo?: Theme;
@@ -17,12 +18,14 @@ interface Props {
   services?: Partial<Record<(typeof serviceNames)[number], ServiceOverrides>>;
 }
 
-const { profile, hero, demo, about, services } = Astro.props;
+const { template, profile, hero, demo, about, services } = Astro.props;
 const call = { name: profile.name, phone: profile.phone, preview: !!demo };
+const fullWidth = template === "dwell" || template === "tide";
+const heroSizes = fullWidth ? "100vw" : "(max-width: 650px) 100vw, 50vw";
 ---
 <section class="realtor-hero" aria-labelledby="realtor-hero-title">
   <div class="realtor-hero-media photo-window">
-    <img src={sitePath(hero.image)} alt={hero.alt} fetchpriority="high" decoding="async" />
+    <RealtorImage photo={hero} sizes={heroSizes} priority />
   </div>
   <div class="realtor-hero-inner">
     <p class="realtor-kicker" data-preview-market>{profile.market}</p>
@@ -40,7 +43,7 @@ const call = { name: profile.name, phone: profile.phone, preview: !!demo };
       return (
         <a class:list={["home-path", `home-path-${service}`, card.photo && "home-path-photo"]} href={realtorPath(service, demo)}>
           {card.photo && (
-            <div class="home-path-image"><img src={sitePath(card.photo.image)} alt="" loading="lazy" decoding="async" /></div>
+            <div class="home-path-image"><RealtorImage photo={card.photo} sizes="(max-width: 650px) 90vw, 44vw" maxWidth={1280} decorative /></div>
           )}
           <div class="home-path-copy">
             <span class="realtor-kicker">{card.label}</span>

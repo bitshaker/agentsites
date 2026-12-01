@@ -1,14 +1,17 @@
 ---
 import "../styles/home-stories.css";
-import { journalEntries, journalGuides } from "../lib/blog";
+import { journalEntries, journalGuides, type JournalEntry } from "../lib/blog";
 import { realtorPath } from "../lib/services";
 import type { Profile } from "../lib/site";
 import type { Theme } from "../lib/themes";
 import CallLink from "./CallLink.astro";
 import JournalCards from "./JournalCards.astro";
 
-const { profile, demo } = Astro.props as { profile: Profile; demo?: Theme };
-const articles = await journalEntries(demo);
+const { profile, demo, articles = await journalEntries(demo) } = Astro.props as {
+  profile: Profile;
+  demo?: Theme;
+  articles?: JournalEntry[];
+};
 const entries = articles.length > 0 ? articles : journalGuides(demo);
 ---
 <section class="journal-page" aria-labelledby="journal-page-title">
@@ -16,7 +19,7 @@ const entries = articles.length > 0 ? articles : journalGuides(demo);
     <div class="realtor-width">
       <div>
         <p class="realtor-kicker" data-preview-market>{profile.market}</p>
-        <h1 id="journal-page-title">Journal</h1>
+        <h1 id="journal-page-title">Real estate journal</h1>
       </div>
       <p>{articles.length
         ? "Practical advice for buying, selling, and deciding what makes sense for your next move."

@@ -15,7 +15,6 @@
     "verify:live": "node scripts/verify-live.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/dm-sans": "^5.3.0",
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource-variable/manrope": "^5.3.0",
@@ -24,6 +23,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.4",
     "typescript": "^5.9.3"
   }
 }
