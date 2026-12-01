@@ -50,6 +50,34 @@ export const themes = {
     nameSample: "Jordan Reed",
     marketSample: "Brooklyn, New York",
   },
+  grove: {
+    name: "Grove",
+    style: "Southern California suburban",
+    description: "A garden-toned layout for neighborhood specialists in Pasadena and the San Gabriel Valley.",
+    brand: { background: "#F7F4EA", ink: "#24362A", accent: "#345B43", font: "clean" },
+    hero: {
+      headline: "Find your place in Pasadena.",
+      summary: "Local help buying and selling in Pasadena and the San Gabriel Valley.",
+      image: "/demo-assets/grove.webp",
+      alt: "Spanish Revival bungalow with a red tile roof and a garden path",
+    },
+    nameSample: "Elena Moreno",
+    marketSample: "Pasadena, California",
+  },
+  tide: {
+    name: "Tide",
+    style: "Southern California coastal",
+    description: "An open, photo-led design with ocean blues for beach-town real estate.",
+    brand: { background: "#F0F7F8", ink: "#183744", accent: "#245F70", font: "editorial" },
+    hero: {
+      headline: "A little closer to the coast.",
+      summary: "Buy or sell with a local guide in Encinitas and along the North County coast.",
+      image: "/demo-assets/tide.webp",
+      alt: "A beach cottage terrace overlooking the Pacific Ocean",
+    },
+    nameSample: "Avery Chen",
+    marketSample: "Encinitas, California",
+  },
 } as const satisfies Record<string, {
   name: string;
   style: string;

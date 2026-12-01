@@ -6,6 +6,7 @@ import RealtorService from "../../../components/RealtorService.astro";
 import DemoPreview from "../../../components/DemoPreview.astro";
 import { brandFor, isCatalog, type Profile } from "../../../lib/site";
 import { themes, type Theme } from "../../../lib/themes";
+import { templateDemoProfiles } from "../../../lib/template-demos";
 import { serviceNames, servicePage, type Service } from "../../../lib/services";
 
 export function getStaticPaths() {
@@ -17,6 +18,13 @@ export function getStaticPaths() {
 const template = Astro.params.template as Theme;
 const service = Astro.params.page as Service | undefined;
 const theme = themes[template];
+const details = Object.hasOwn(templateDemoProfiles, template)
+  ? templateDemoProfiles[template as keyof typeof templateDemoProfiles]
+  : undefined;
+const portrait = details && {
+  image: `/demo-assets/${template}-portrait.webp`,
+  alt: `Illustrative portrait of ${theme.nameSample}`,
+};
 const profile: Profile = {
   name: theme.nameSample,
   brokerage: "",
@@ -25,14 +33,14 @@ const profile: Profile = {
   address: "",
   license: "",
   market: theme.marketSample,
-  bio: "Buying or selling a home starts with a conversation. Tell me what matters to you and we’ll make a plan for your next move.",
+  bio: details?.bio ?? "Buying or selling a home starts with a conversation. Tell me what matters to you and we’ll make a plan for your next move.",
   disclosures: [],
 };
 const copy = service ? servicePage(service, theme.hero, {}, true) : undefined;
 ---
 <Page title={`${theme.name} ${copy?.label.toLowerCase() ?? "home"} preview`} description={copy?.lead ?? theme.description} privatePage>
   <RealtorShell {template} brand={brandFor(template)} {profile} demo={template} page={service ?? "home"}>
-    {service && copy ? <RealtorService {service} {copy} {profile} demo={template} /> : <RealtorHome {profile} hero={theme.hero} demo={template} />}
+    {service && copy ? <RealtorService {service} {copy} {profile} demo={template} /> : <RealtorHome {profile} hero={theme.hero} demo={template} {portrait} />}
   </RealtorShell>
 </Page>
 <DemoPreview />

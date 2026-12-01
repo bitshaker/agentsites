@@ -26,3 +26,27 @@ The four demo photos were generated with the built-in ImageGen tool and exported
 ### Seller interior
 
 > Single realistic high-end real-estate editorial photo for a home seller page, landscape 3:2. A professionally prepared but lived-in living room, tactile cream linen sofa, oval walnut table, cut olive branches, stone hearth, sandstone wall, huge partition of light from black-framed garden windows off right. Camera diagonal from standing height, visually dimensional, precise shadow and restrained warm neutral palette. Bright calm daytime counterpoint to a dark cinematic house exterior, sophisticated authentic property photography. No people, logos or text.
+
+## Southern California template photography
+
+The Grove and Tide demo assets were generated with the built-in ImageGen tool and exported as WebP. Each catalog thumbnail uses a smaller version of its hero photo.
+
+### Grove
+
+[Hero](../examples/images/grove.webp) · [Catalog thumbnail](../examples/images/grove-thumb.webp)
+
+> Photorealistic editorial residential real estate photography for the hero of a Pasadena, California realtor template. Wide horizontal 3:2 composition. A welcoming single-story Spanish Revival bungalow, ivory stucco, low terracotta barrel-tile roof, arched dark natural wood front door and restrained drought-tolerant front garden. Seen from just across the softly sloping front walk, with a large mature tree on the left framing the scene and the entrance near center so it reads at different crops. This is real suburban Southern California neighborhood scale, a quiet street and ordinary lovingly kept home. Natural late afternoon sunlight, garden green, limestone and clay. One professional photograph with realistic textures, no text, people, logos, or watermark.
+
+[Elena Moreno portrait](../examples/images/grove-portrait.webp)
+
+> Photorealistic vertical 4:5 environmental portrait for a fictional Pasadena, California real estate agent named Elena Moreno. An approachable Mexican American woman in her early forties with shoulder-length dark wavy hair, wearing a relaxed dark olive blazer over a natural white shirt. Three-quarter length, naturally posed near a sun-warmed ivory stucco garden wall and subtle foliage, direct eye contact and a genuine smile. Soft open shade, botanical olive and cream palette, editorial lifestyle portrait with realistic skin texture, single subject, face near upper middle with generous headroom. No text, logos or watermark.
+
+### Tide
+
+[Hero](../examples/images/tide.webp) · [Catalog thumbnail](../examples/images/tide-thumb.webp)
+
+> Photorealistic editorial architectural photograph for the hero of a coastal Encinitas, California realtor website. Extra wide landscape 3:2 composition with the important details framed at central height. From a timber and stucco beach cottage terrace looking toward the Pacific, near eye level, with the low ivory modern beach bungalow and warm honey-colored deck on the left, bright open calm navy-aqua ocean horizon and coastal bluff landscape on the right, natural native coastal plants edging the foreground. Soft Southern California morning daylight, airy sky blue, muted sage and natural pale timber. Believable lived-in modest beach cottage, clear distinction between architecture and landscape, fine photographic detail. No people, lettering, logos, graphics, or watermarks.
+
+[Avery Chen portrait](../examples/images/tide-portrait.webp)
+
+> Photorealistic vertical 4:5 editorial environmental portrait of Avery Chen, a fictional Encinitas real estate agent, an East Asian man in his early forties, with dark hair and a relaxed warm expression. Three-quarter length in a pale chambray shirt and navy casual overshirt, on a bright shaded beach bungalow porch with pale timber, a hint of coastal plants and soft marine daylight. Natural personal styling, realistic skin, direct eye contact, warm but quietly professional. One person, head in upper middle with good headroom, no text, logos or watermark.

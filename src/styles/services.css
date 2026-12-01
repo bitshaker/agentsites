@@ -100,3 +100,48 @@
   .service-mobile-call.is-docked-away { translate: 0 102%; visibility: hidden; }
   .realtor-service .realtor-footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
 }
+
+:is(.realtor-grove, .realtor-tide) .service-page .service-hero {
+  min-height: 0;
+  background: var(--site-bg);
+  color: var(--site-ink);
+}
+:is(.realtor-grove, .realtor-tide) .service-sellers .service-hero::after { display: none; }
+:is(.realtor-grove, .realtor-tide) .service-sellers .service-hero .realtor-button { box-shadow: none; }
+:is(.realtor-grove, .realtor-tide) .service-page .service-hero-image {
+  position: relative;
+  grid-area: image;
+  z-index: auto;
+  aspect-ratio: auto;
+}
+:is(.realtor-grove, .realtor-tide) .service-page .service-hero-copy { grid-area: copy; max-width: none; }
+:is(.realtor-grove, .realtor-tide) .service-page .service-hero h1 em { color: inherit; font-family: inherit; }
+
+.realtor-grove .service-page .service-hero {
+  width: min(90rem, calc(100% - clamp(2.4rem, 8vw, 8rem)));
+  margin: clamp(1.2rem, 3vw, 3rem) auto 0;
+  grid-template: "image copy" / minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--site-wash);
+  border-radius: .9rem;
+  overflow: clip;
+}
+.realtor-grove .service-page .service-hero-image > img { position: absolute; inset: 0; }
+.realtor-grove .service-page .service-hero-copy { padding: clamp(1.5rem, 4.4vw, 5.2rem); }
+.realtor-grove .service-hero h1 { font-size: clamp(2.5rem, 5.1vw, 5.8rem); font-weight: 760; }
+.realtor-grove .service-hero h1 em { font-size: .78em; }
+
+.realtor-tide .service-page .service-hero { grid-template: "copy" "image" / minmax(0, 1fr); }
+.realtor-tide .service-page .service-hero-copy { padding: clamp(2.6rem, 5vw, 5.5rem) 1.35rem clamp(2rem, 3.7vw, 4rem); align-items: center; text-align: center; }
+.realtor-tide .service-hero-copy .realtor-kicker { justify-content: center; }
+.realtor-tide .service-hero h1 { max-width: 22ch; font-size: clamp(2.8rem, 6.6vw, 6.6rem); text-wrap: balance; }
+.realtor-tide .service-hero h1 em { display: inline; }
+.realtor-tide .service-hero .service-lead { max-width: 50ch; text-wrap: balance; }
+.realtor-tide .service-hero-image { height: clamp(16rem, 32vw, 34rem); }
+.realtor-tide .service-hero-image img { object-position: 50% 56%; }
+
+@media (max-width: 650px) {
+  .realtor-grove .service-page .service-hero { grid-template: "copy" "image" / minmax(0, 1fr); }
+  .realtor-grove .service-page .service-hero-copy { padding: 2rem 1.3rem; }
+  .realtor-grove .service-page .service-hero-image { min-height: clamp(13rem, 61vw, 20rem); }
+  .realtor-tide .service-hero h1 em { display: block; }
+}

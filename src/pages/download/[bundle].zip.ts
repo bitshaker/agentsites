@@ -3,6 +3,7 @@ import { zipSync, strToU8, type Zippable } from "fflate";
 import { isCatalog, site } from "../../lib/site";
 import { demoServiceAssets } from "../../lib/services";
 import { themes } from "../../lib/themes";
+import { templateDemoProfiles } from "../../lib/template-demos";
 
 export function getStaticPaths() {
   return isCatalog ? [{ params: { bundle: "agent-sites-starter" } }] : [];
@@ -29,7 +30,11 @@ export function GET() {
   for (const directory of ["src/components", "src/layouts", "src/lib", "src/pages", "src/styles", "docs", "scripts", ".github/workflows"]) {
     includeDirectory(directory);
   }
-  for (const asset of [...Object.keys(themes).flatMap((id) => [id, id + "-thumb"]), ...demoServiceAssets]) {
+  for (const asset of [
+    ...Object.keys(themes).flatMap((id) => [id, id + "-thumb"]),
+    ...Object.keys(templateDemoProfiles).map((id) => id + "-portrait"),
+    ...demoServiceAssets,
+  ]) {
     include(`examples/images/${asset}.webp`);
   }
 
