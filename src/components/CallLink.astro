@@ -1,0 +1,18 @@
+---
+import { phoneHref } from "../lib/phone";
+
+interface Props {
+  name: string;
+  phone: string;
+  class?: string;
+  preview?: boolean;
+  compact?: boolean;
+  showNumber?: boolean;
+}
+
+const { name, phone, class: className, preview, compact, showNumber } = Astro.props;
+---
+<a class:list={["realtor-call", className]} href={preview ? "#contact" : phoneHref(phone)}>
+  <span class="realtor-call-text">Call{!compact && <> <span data-preview-name>{name}</span></>}</span>
+  {showNumber && <span class="realtor-call-number" data-preview-number>{phone}</span>}
+</a>

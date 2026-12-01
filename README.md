@@ -11,9 +11,9 @@ npm ci
 npm run dev
 ```
 
-Open the local URL Astro prints. Compare Dwell, Juniper, and Form using the same page and story components that a live site uses. Customize colors, display type, or business details. Copy the setup prompt or download it and open the starter in a coding agent. Preview changes and prompt data stay in the browser until you copy or download them.
+Open the local URL Astro prints. Compare the Home, Buyers, and Sellers pages for Dwell, Juniper, and Form. The catalog previews share their layouts with the live site. Customize colors, display type, or business details. Copy the setup prompt or download it and open the starter in a coding agent. Preview changes and prompt data stay in the browser until you copy or download them.
 
-For a realtor site, fill in [site.config.json](site.config.json), add an approved hero asset under `public/images`, and switch `mode` to `site`. Keep `indexable` false for staging. `npm run verify` checks the project and produces static output in `dist/`. The starter includes CI, a Markdown journal, and a live-site smoke check.
+For a realtor site, fill in [site.config.json](site.config.json), add an approved hero asset under `public/images`, and switch `mode` to `site`. Use the optional `services.buyers` and `services.sellers` settings for page headlines, introductions, and photography. Keep `indexable` false for staging. `npm run verify` checks the project and produces static output in `dist/`. The starter includes CI, a Markdown journal, and a live-site smoke check.
 
 - [Architecture and rollout](docs/architecture.md)
 - [GitHub, Hostinger, DNS, and rollback](docs/launch.md)

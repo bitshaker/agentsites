@@ -23,8 +23,8 @@ const structuredData = {
   </Page>
 ) : (
   <Page title={`${profile.name} | Real Estate in ${profile.market}`} description={hero.summary} image={hero.image} imageAlt={hero.alt} {structuredData}>
-    <RealtorShell {template} brand={brandFor(template, site.brand)} {profile}>
-      <RealtorHome {profile} {hero} />
+    <RealtorShell {template} brand={brandFor(template, site.brand)} {profile} page="home">
+      <RealtorHome {profile} {hero} services={site.services} />
     </RealtorShell>
   </Page>
 )}

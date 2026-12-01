@@ -1,0 +1,38 @@
+---
+import Page from "../../../layouts/Page.astro";
+import RealtorShell from "../../../components/RealtorShell.astro";
+import RealtorHome from "../../../components/RealtorHome.astro";
+import RealtorService from "../../../components/RealtorService.astro";
+import DemoPreview from "../../../components/DemoPreview.astro";
+import { brandFor, isCatalog, type Profile } from "../../../lib/site";
+import { themes, type Theme } from "../../../lib/themes";
+import { serviceNames, servicePage, type Service } from "../../../lib/services";
+
+export function getStaticPaths() {
+  return isCatalog ? Object.keys(themes).flatMap((template) =>
+    [undefined, ...serviceNames].map((page) => ({ params: { template, page } })),
+  ) : [];
+}
+
+const template = Astro.params.template as Theme;
+const service = Astro.params.page as Service | undefined;
+const theme = themes[template];
+const profile: Profile = {
+  name: theme.nameSample,
+  brokerage: "",
+  phone: "(202) 555-0144",
+  email: "",
+  address: "",
+  license: "",
+  market: theme.marketSample,
+  bio: "Buying or selling a home starts with a conversation. Tell me what matters to you and we’ll make a plan for your next move.",
+  disclosures: [],
+};
+const copy = service ? servicePage(service, theme.hero, {}, true) : undefined;
+---
+<Page title={`${theme.name} ${copy?.label.toLowerCase() ?? "home"} preview`} description={copy?.lead ?? theme.description} privatePage>
+  <RealtorShell {template} brand={brandFor(template)} {profile} demo={template} page={service ?? "home"}>
+    {service && copy ? <RealtorService {service} {copy} {profile} demo={template} /> : <RealtorHome {profile} hero={theme.hero} demo={template} />}
+  </RealtorShell>
+</Page>
+<DemoPreview />

@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { zipSync, strToU8, type Zippable } from "fflate";
 import { isCatalog, site } from "../../lib/site";
+import { demoServiceAssets } from "../../lib/services";
 import { themes } from "../../lib/themes";
 
 export function getStaticPaths() {
@@ -28,14 +29,13 @@ export function GET() {
   for (const directory of ["src/components", "src/layouts", "src/lib", "src/pages", "src/styles", "docs", "scripts", ".github/workflows"]) {
     includeDirectory(directory);
   }
-  for (const id of Object.keys(themes)) {
-    include(`examples/images/${id}.webp`);
-    include(`examples/images/${id}-thumb.webp`);
+  for (const asset of [...Object.keys(themes).flatMap((id) => [id, id + "-thumb"]), ...demoServiceAssets]) {
+    include(`examples/images/${asset}.webp`);
   }
 
   const blankProfile = Object.fromEntries(Object.keys(site.profile).map((field) => [field, field === "disclosures" ? [] : ""]));
   files["agent-sites/site.config.json"] = strToU8(JSON.stringify({
-    ...site, mode: "catalog", indexable: false, siteUrl: "", template: "dwell", brand: {},
+    ...site, mode: "catalog", indexable: false, siteUrl: "", template: "dwell", brand: {}, services: {},
     profile: blankProfile, hero: { headline: "", summary: "", image: "", alt: "" },
   }, null, 2) + "\n");
 

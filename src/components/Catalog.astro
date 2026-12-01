@@ -1,6 +1,7 @@
 ---
 import "../styles/catalog.css";
 import { fonts, themes } from "../lib/themes";
+import { servicePhotos } from "../lib/services";
 
 const initial = themes.dwell;
 const templateList = Object.entries(themes);
@@ -26,14 +27,27 @@ const steps = [
   </header>
 
   <main>
-    <section class="catalog-intro wrap" aria-labelledby="catalog-title">
-      <div>
-        <p class="eyebrow"><span class="intro-mark" aria-hidden="true">✦</span> WEBSITE TEMPLATES FOR REAL ESTATE</p>
-        <h1 id="catalog-title">Make it yours.<br /><em>Make it live.</em></h1>
-      </div>
-      <div class="intro-copy">
-        <p>Compare three real estate designs and give your AI agent a clear brief to launch and maintain your site.</p>
-        <a class="quiet-link" href="#how-it-works">See how it works <span aria-hidden="true" class="down-mark"></span></a>
+    <section class="catalog-intro-wrap" aria-labelledby="catalog-title">
+      <div class="catalog-intro wrap">
+        <div class="intro-copy">
+          <p class="eyebrow">THE REAL ESTATE WEBSITE STUDIO</p>
+          <h1 id="catalog-title">A beautiful site.<br /><em>A better first impression.</em></h1>
+          <p>Give buyers and sellers a reason to call. Pick a design, make it yours, and give your AI agent a brief to bring it to life.</p>
+          <div class="intro-actions">
+            <a class="action action-primary" href="#templates">Explore the designs</a>
+            <a class="quiet-link" href="#how-it-works">How it works</a>
+          </div>
+        </div>
+        <div class="intro-gallery" aria-label="Preview the buyer and seller pages">
+          <a class="intro-photo intro-photo-buyers" href="#templates" data-featured-page="buyers">
+            <div><img src={servicePhotos.buyers.hero.image} alt="" fetchpriority="high" /></div>
+            <span>Buyer page</span>
+          </a>
+          <a class="intro-photo intro-photo-sellers" href="#templates" data-featured-page="sellers">
+            <div><img src={servicePhotos.sellers.hero.image} alt="" /></div>
+            <span>Seller page</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -42,11 +56,18 @@ const steps = [
         <div class="section-head">
           <div>
             <h2 id="templates-title">Template studio</h2>
-            <p>Explore a design, switch devices, and make it your own.</p>
+            <p>Browse each site’s home, buyer, and seller pages.</p>
           </div>
-          <div class="device-toggle" aria-label="Preview size" role="group">
-            <button type="button" data-device="desktop" aria-pressed="true"><span class="icon icon-desktop" aria-hidden="true"></span> Desktop</button>
-            <button type="button" data-device="mobile" aria-pressed="false"><span class="icon icon-mobile" aria-hidden="true"></span> Mobile</button>
+          <div class="preview-tools">
+            <div class="page-toggle" aria-label="Preview page" role="group">
+              <button type="button" data-demo-page="home" aria-pressed="true">Home</button>
+              <button type="button" data-demo-page="buyers" aria-pressed="false">Buyers</button>
+              <button type="button" data-demo-page="sellers" aria-pressed="false">Sellers</button>
+            </div>
+            <div class="device-toggle" aria-label="Preview size" role="group">
+              <button type="button" data-device="desktop" aria-pressed="true"><span class="icon icon-desktop" aria-hidden="true"></span> Desktop</button>
+              <button type="button" data-device="mobile" aria-pressed="false"><span class="icon icon-mobile" aria-hidden="true"></span> Mobile</button>
+            </div>
           </div>
         </div>
         <div class="studio-grid">
@@ -177,6 +198,7 @@ const steps = [
 <script>
   import { buttonText, contrastRatio, themes, type Brand, type Theme } from "../lib/themes";
   import { setupPrompt } from "../lib/handoff";
+  import { realtorPath, type RealtorPage } from "../lib/services";
 
   const frame = document.querySelector<HTMLIFrameElement>("[data-preview-frame]")!;
   const viewport = document.querySelector<HTMLElement>("[data-frame-viewport]")!;
@@ -189,6 +211,10 @@ const steps = [
   const openPreview = document.querySelector<HTMLAnchorElement>("[data-open-preview]")!;
   let template: Theme = "dwell";
   let device = "desktop";
+  let page: RealtorPage = "home";
+  const pageButtons = document.querySelectorAll<HTMLButtonElement>("button[data-demo-page]");
+  const deviceButtons = document.querySelectorAll<HTMLButtonElement>("button[data-device]");
+  const templateButtons = document.querySelectorAll<HTMLButtonElement>("button[data-template]");
 
   function field(name: string) {
     return (custom.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).value.trim();
@@ -244,37 +270,48 @@ const steps = [
     frame.style.transform = `scale(${scale})`;
   }
 
-  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-template]")) {
+  function updatePreviewControls() {
+    const theme = themes[template];
+    const route = realtorPath(page, template);
+    pageButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.demoPage === page)));
+    document.querySelector("[data-preview-address-label]")!.textContent = template + ".agent" + (page === "home" ? "" : "/" + page);
+    frame.title = `${theme.name} ${page} website preview`;
+    openPreview.href = route;
+    return route;
+  }
+
+  function selectPage(next: RealtorPage) {
+    page = next;
+    const route = updatePreviewControls();
+    if (frame.getAttribute("src") !== route || frame.contentWindow?.location.pathname !== route) frame.src = route;
+  }
+
+  for (const button of templateButtons) {
     button.addEventListener("click", () => {
       const next = button.dataset.template as Theme;
       if (next === template) return;
       template = next;
-      const theme = themes[template];
-      document.querySelectorAll<HTMLButtonElement>("[data-template]").forEach((option) =>
-        option.setAttribute("aria-pressed", String(option === button)),
-      );
-      document.querySelector("[data-theme-description]")!.textContent = theme.description;
-      document.querySelector("[data-preview-address-label]")!.textContent = template + ".agent";
-      const route = `/demo/${template}/`;
-      frame.title = theme.name + " website preview";
-      frame.src = route;
-      openPreview.href = route;
+      templateButtons.forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
+      document.querySelector("[data-theme-description]")!.textContent = themes[template].description;
+      selectPage(page);
       resetBrand();
     });
   }
 
-  const deviceButtons = document.querySelectorAll<HTMLButtonElement>("button[data-device]");
-  for (const button of deviceButtons) {
-    button.addEventListener("click", () => {
-      device = button.dataset.device!;
-      stage.dataset.device = device;
-      deviceButtons.forEach((choice) =>
-        choice.setAttribute("aria-pressed", String(choice === button)),
-      );
-      document.querySelector("[data-preview-caption]")!.textContent = `Live ${device} preview`;
-      resizeFrame();
-    });
+  pageButtons.forEach((button) => button.addEventListener("click", () => selectPage(button.dataset.demoPage as RealtorPage)));
+  document.querySelectorAll<HTMLElement>("[data-featured-page]").forEach((link) =>
+    link.addEventListener("click", () => selectPage(link.dataset.featuredPage as RealtorPage)),
+  );
+
+  function selectDevice(next: string) {
+    device = next;
+    stage.dataset.device = device;
+    deviceButtons.forEach((choice) => choice.setAttribute("aria-pressed", String(choice.dataset.device === device)));
+    document.querySelector("[data-preview-caption]")!.textContent = `Live ${device} preview`;
+    resizeFrame();
   }
+
+  deviceButtons.forEach((button) => button.addEventListener("click", () => selectDevice(button.dataset.device!)));
 
   const tabs = document.querySelectorAll<HTMLButtonElement>("[data-panel-tab]");
 
@@ -319,7 +356,16 @@ const steps = [
 
   custom.addEventListener("input", updatePreview);
   custom.addEventListener("submit", (event) => event.preventDefault());
-  frame.addEventListener("load", updatePreview);
+  frame.addEventListener("load", () => {
+    const path = frame.contentWindow?.location.pathname;
+    const next = (["home", "buyers", "sellers"] as const).find((candidate) => realtorPath(candidate, template) === path);
+    if (next) {
+      page = next;
+      updatePreviewControls();
+    }
+    updatePreview();
+  });
   new ResizeObserver(resizeFrame).observe(viewport);
+  if (window.matchMedia("(max-width: 650px)").matches) selectDevice("mobile");
   resetBrand();
 </script>

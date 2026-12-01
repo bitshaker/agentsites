@@ -2,6 +2,13 @@
 
 Use the repository as the CMS. Business details live in `site.config.json`. Journal entries live in `src/content/blog/`.
 
+## Customize the buyer and seller pages
+
+- The homepage and navigation link to `/buyers/` and `/sellers/`. Each follows the client's goal, the problem they face, your guidance, a three-step plan, common questions, and a direct call. Review the copy in `src/lib/services.ts` and change any promise that does not match the services you offer. [The StoryBrand framework](https://storybrand.com/learn-the-framework/)
+- Add optional `headline`, `lead`, `hero`, or `detail` under `services.buyers` or `services.sellers` in `site.config.json`. Each photo accepts an `image` path under `/images/` and descriptive `alt` text. Store the approved files under `public/images/`. Each service page uses the approved home hero when it has no dedicated hero.
+- Confirm `profile.phone` is the public line you want clients to call. Preview both pages on mobile and desktop. On a live build, check that the hero, mobile bar, and closing links all call that number. Catalog previews use sample content, and their call buttons jump to the on-page contact section.
+- The [catalog photography notes](design-assets.md) list the original prompts and sample files.
+
 ## Publish a journal article
 
 1. Gather a useful local question, first-hand details from the realtor, and primary sources. Verify market numbers, scope, dates, and citations. Send regulated or brokerage-sensitive claims for the realtor's review. Check that property images and listing details can be reused.

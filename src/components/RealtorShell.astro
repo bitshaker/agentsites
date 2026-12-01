@@ -1,44 +1,56 @@
 ---
 import "../styles/realtor.css";
 import { publishedPosts } from "../lib/blog";
+import { realtorPath, type RealtorPage } from "../lib/services";
 import { brandVariables, type Profile } from "../lib/site";
 import { buttonText, type Brand, type Theme } from "../lib/themes";
+import CallLink from "./CallLink.astro";
 
 interface Props {
   template: Theme;
   brand: Brand;
   profile: Profile;
-  preview?: boolean;
+  demo?: Theme;
+  page?: RealtorPage;
 }
 
-const { template, brand, profile, preview = false } = Astro.props;
-const homeLink = preview ? "#top" : "/";
-const journalLink = preview ? "#journal" : "/blog/";
-const contactLink = preview ? "#contact" : "/#contact";
-const showJournal = preview || (await publishedPosts()).length > 0;
+const { template, brand, profile, demo, page } = Astro.props;
+const homeLink = realtorPath("home", demo);
+const journalLink = demo ? homeLink + "#journal" : "/blog/";
+const showJournal = !!demo || (await publishedPosts()).length > 0;
+const audience = [["buyers", "Buy"], ["sellers", "Sell"]] as const;
 ---
 <div
-  class:list={["realtor", "realtor-" + template]}
+  class:list={["realtor", "realtor-" + template, page && page !== "home" && "realtor-service"]}
   id="top"
   style={{ ...brandVariables(brand), "--site-button-ink": buttonText(brand.accent) }}
 >
+  <a class="realtor-skip" href="#main-content">Skip to content</a>
   <header class="realtor-header">
     <a class="realtor-wordmark" href={homeLink} data-preview-name>{profile.name}</a>
     <nav aria-label="Primary">
-      <a href={preview ? "#about" : "/#about"}>About</a>
-      {showJournal && <a href={journalLink}>Journal</a>}
+      {audience.map(([service, label]) => (
+        <a href={realtorPath(service, demo)} aria-current={page === service ? "page" : undefined}>{label}</a>
+      ))}
+      <a class="realtor-nav-secondary" href={homeLink + "#about"}>About</a>
+      {showJournal && <a class="realtor-nav-secondary" href={journalLink}>Journal</a>}
     </nav>
-    <a class="realtor-header-contact" href={contactLink}>Get in touch</a>
+    <CallLink class="realtor-header-contact" name={profile.name} phone={profile.phone} preview={!!demo} compact />
   </header>
   <main id="main-content"><slot /></main>
   <footer class="realtor-footer">
     <div>
-      <strong data-preview-name>{profile.name}</strong>
+      <a class="realtor-wordmark" href={homeLink} data-preview-name>{profile.name}</a>
       <p data-preview-brokerage>{profile.brokerage}</p>
-      {showJournal && <p><a href={journalLink}>Journal</a></p>}
+      <nav aria-label="Footer">
+        <a href={realtorPath("buyers", demo)}>Buying</a>
+        <a href={realtorPath("sellers", demo)}>Selling</a>
+        <a href={homeLink + "#about"}>About</a>
+        {showJournal && <a href={journalLink}>Journal</a>}
+      </nav>
     </div>
     <div class="realtor-footer-details">
-      {preview && <p>Illustrative template preview</p>}
+      {demo && <p>Illustrative template preview</p>}
       <p data-preview-license>{profile.license && `License ${profile.license}`}</p>
       <p data-preview-address>{profile.address}</p>
       {profile.disclosures.map((disclosure) => <p>{disclosure}</p>)}

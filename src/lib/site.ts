@@ -2,10 +2,20 @@ import { existsSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import { z } from "astro/zod";
 import configInput from "../../site.config.json";
+import { serviceNames } from "./services";
+import { phoneHref } from "./phone";
 import { contrastRatio, fonts, themes, type Brand, type Font, type Theme } from "./themes";
 
 const text = z.string().trim();
 const color = z.string().regex(/^#[\da-f]{6}$/i, "Use a six-digit hex color");
+
+const photoSchema = z.strictObject({ image: text.min(1), alt: text.min(1) });
+const serviceSchema = z.strictObject({
+  headline: text.min(1).optional(),
+  lead: text.min(1).optional(),
+  hero: photoSchema.optional(),
+  detail: photoSchema.optional(),
+});
 
 const siteSchema = z.strictObject({
   version: z.literal(1),
@@ -30,6 +40,7 @@ const siteSchema = z.strictObject({
     bio: text,
     disclosures: z.array(text.min(1)),
   }),
+  services: z.partialRecord(z.enum(serviceNames), serviceSchema).default({}),
   hero: z.strictObject({
     headline: text,
     summary: text,
@@ -51,7 +62,7 @@ function parseSite() {
   if (config.profile.email && !z.email().safeParse(config.profile.email).success) issues.push("Enter a valid public email address.");
   if (config.profile.phone &&
       (!/^\+?[\d\s().-]+$/.test(config.profile.phone) ||
-      !/^\+?\d{7,15}$/.test(config.profile.phone.replace(/[^+\d]/g, "")))) {
+      !/^tel:\+?\d{7,15}$/.test(phoneHref(config.profile.phone)))) {
     issues.push("Enter a public phone number with digits and an optional international prefix.");
   }
   const url = URL.canParse(config.siteUrl) ? new URL(config.siteUrl) : undefined;
@@ -62,12 +73,20 @@ function parseSite() {
     issues.push("An indexable site requires its real public domain.");
   }
 
-  if (config.hero.image) {
-    const publicDirectory = resolve("public");
-    const imagePath = resolve(publicDirectory, "." + config.hero.image);
-    if (!config.hero.image.startsWith("/images/") || !imagePath.startsWith(publicDirectory + sep) ||
+  const images = [
+    { field: "hero", image: config.hero.image },
+    ...serviceNames.flatMap((service) => (["hero", "detail"] as const).map((key) => ({
+      field: `services.${service}.${key}`,
+      image: config.services[service]?.[key]?.image,
+    }))),
+  ];
+  const publicDirectory = resolve("public");
+  for (const { field, image } of images) {
+    if (!image) continue;
+    const imagePath = resolve(publicDirectory, "." + image);
+    if (!image.startsWith("/images/") || !imagePath.startsWith(resolve(publicDirectory, "images") + sep) ||
         !/\.(webp|avif|jpe?g|png)$/i.test(imagePath) || !existsSync(imagePath)) {
-      issues.push("Choose an approved WebP, AVIF, JPEG or PNG under public/images for your hero.");
+      issues.push(`Choose an approved WebP, AVIF, JPEG or PNG under public/images for ${field}.`);
     }
   }
 

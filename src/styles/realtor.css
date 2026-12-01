@@ -70,3 +70,67 @@
   .realtor-footer { flex-direction: column; }
   .realtor-footer-details { text-align: left; }
 }
+
+/* Shared photography and navigation */
+.realtor {
+  --site-line: color-mix(in srgb, var(--site-ink) 19%, transparent);
+  --site-wash: color-mix(in srgb, var(--site-bg), var(--site-ink) 6%);
+}
+.realtor-width { width: min(1440px, calc(100% - clamp(2.75rem, 13vw, 13rem))); margin-inline: auto; }
+.realtor-skip { position: absolute; inset: .8rem auto auto .8rem; z-index: 8; padding: .65rem 1rem; color: var(--site-button-ink); background: var(--site-accent); transform: translateY(-200%); }
+.realtor-skip:focus { transform: none; }
+.realtor-header { border-bottom: 1px solid var(--site-line); }
+.realtor-header nav a { font-size: .9rem; font-weight: 650; }
+.realtor-header nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .4rem; }
+.realtor-header-contact { min-height: 43px; display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1.18rem; border-radius: 999px; }
+.realtor-button { min-height: 51px; gap: .65rem; border-radius: 2px; padding: .65rem 1.25rem; }
+.realtor-call-number { border-left: 1px solid currentColor; padding-left: .65rem; }
+.realtor-footer nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .8rem; font-size: .88rem; }
+.realtor-footer nav a { text-underline-offset: 3px; }
+.realtor-contact-links .realtor-button { margin: .25rem 0 .5rem; }
+.photo-window { overflow: clip; }
+.photo-window > img { width: 100%; height: 100%; object-fit: cover; }
+
+.home-paths { padding-block: clamp(3rem, 8vw, 8rem); }
+.home-paths > h2 { margin: 0 0 clamp(1.35rem, 3.3vw, 3rem); font-size: clamp(2.5rem, 5.2vw, 5.3rem); letter-spacing: -.05em; }
+.home-path-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.75rem, 1.6vw, 1.5rem); }
+.home-path { min-height: clamp(280px, 38vw, 520px); display: grid; place-items: end stretch; position: relative; isolation: isolate; overflow: hidden; text-decoration: none; background: var(--site-wash); }
+.home-path-sellers { background: var(--site-accent); color: var(--site-button-ink); }
+.home-path-photo { color: #fffaf0; background: #28231d; }
+.home-path-image, .home-path-photo::after { position: absolute; inset: 0; z-index: -1; }
+.home-path-photo::after { content: ""; background: linear-gradient(0deg, #151009ed, #1510096e 47%, transparent 82%); }
+.home-path-image img { width: 100%; height: 100%; object-fit: cover; }
+.home-path-copy { padding: clamp(1.5rem, 4vw, 4rem); }
+.home-path-copy h3 { font-size: clamp(2rem, 4.3vw, 4.5rem); margin: .7rem 0 1.2rem; letter-spacing: -.05em; }
+.home-path-link { font-weight: 700; text-decoration: underline; text-underline-offset: .35rem; }
+.realtor-about { border-top: 1px solid var(--site-line); }
+.realtor-journal { background: var(--site-wash); }
+.realtor-dwell .realtor-hero { min-height: clamp(520px, 75svh, 780px); }
+.realtor-form .realtor-hero h1 { max-width: 10ch; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .realtor-hero-inner { animation: realtor-arrival .65s cubic-bezier(.18,.8,.25,1) both; }
+  .home-path-image img, .realtor-button, .realtor-header-contact { transition: transform .65s cubic-bezier(.18,.8,.25,1), background-color .25s ease; }
+  .home-path:is(:hover,:focus-visible) img { transform: scale(1.045); }
+  @supports (animation-timeline: view()) {
+    .photo-window > img { animation: realtor-parallax linear both; animation-timeline: view(); animation-range: cover; }
+  }
+}
+@keyframes realtor-arrival {
+  from { opacity: .28; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes realtor-parallax {
+  from { transform: translateY(-5%) scale(1.13); }
+  to { transform: translateY(5%) scale(1.13); }
+}
+@media (max-width: 650px) {
+  .realtor-header { display: grid; grid-template-columns: minmax(0,1fr) auto auto; column-gap: .8rem; align-items: center; }
+  .realtor-header nav { display: flex; gap: .65rem; }
+  .realtor-header nav a { font-size: .84rem; }
+  .realtor-header nav .realtor-nav-secondary { display: none; }
+  .realtor-header-contact { padding: .45rem .68rem; min-height: 40px; }
+  .realtor-header .realtor-wordmark { font-size: clamp(1.13rem, 5.2vw, 1.45rem); }
+  .home-path-grid { grid-template-columns: 1fr; }
+  .home-path { min-height: 295px; }
+}

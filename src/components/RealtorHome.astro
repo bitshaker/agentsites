@@ -1,37 +1,64 @@
 ---
 import { publishedPosts, publicationDate } from "../lib/blog";
-import { type Profile } from "../lib/site";
+import { realtorPath, serviceCard, serviceNames, type Photo, type ServiceOverrides } from "../lib/services";
+import type { Profile } from "../lib/site";
+import type { Theme } from "../lib/themes";
+import CallLink from "./CallLink.astro";
 
 interface Props {
   profile: Profile;
-  hero: { headline: string; summary: string; image: string; alt: string };
-  preview?: boolean;
+  hero: Photo & { headline: string; summary: string };
+  demo?: Theme;
+  services?: Partial<Record<(typeof serviceNames)[number], ServiceOverrides>>;
 }
 
-const { profile, hero, preview = false } = Astro.props;
-const posts = preview ? [] : (await publishedPosts()).slice(0, 3);
+const { profile, hero, demo, services } = Astro.props;
+const posts = demo ? [] : (await publishedPosts()).slice(0, 3);
+const call = { name: profile.name, phone: profile.phone, preview: !!demo };
 ---
 <section class="realtor-hero" aria-labelledby="realtor-hero-title">
-  <div class="realtor-hero-media">
-    <img src={hero.image} alt={hero.alt} fetchpriority="high" />
+  <div class="realtor-hero-media photo-window">
+    <img src={hero.image} alt={hero.alt} fetchpriority="high" decoding="async" />
   </div>
   <div class="realtor-hero-inner">
     <p class="realtor-kicker" data-preview-market>{profile.market}</p>
     <h1 id="realtor-hero-title">{hero.headline}</h1>
     <p>{hero.summary}</p>
-    <a href="#contact" class="realtor-button">Let’s talk</a>
+    <CallLink {...call} class="realtor-button" />
   </div>
 </section>
+
+<section class="home-paths realtor-width" aria-labelledby="home-paths-title">
+  <h2 id="home-paths-title">Where are you headed?</h2>
+  <div class="home-path-grid">
+    {serviceNames.map((service) => {
+      const card = serviceCard(service, services?.[service]?.hero, !!demo);
+      return (
+        <a class:list={["home-path", `home-path-${service}`, card.photo && "home-path-photo"]} href={realtorPath(service, demo)}>
+          {card.photo && (
+            <div class="home-path-image"><img src={card.photo.image} alt="" loading="lazy" decoding="async" /></div>
+          )}
+          <div class="home-path-copy">
+            <span class="realtor-kicker">{card.label}</span>
+            <h3>{card.cardTitle}</h3>
+            <span class="home-path-link">{card.cardLink}</span>
+          </div>
+        </a>
+      );
+    })}
+  </div>
+</section>
+
 <section class="realtor-section realtor-about" id="about">
   <p class="realtor-kicker">About</p>
   <h2>Meet <span data-preview-name>{profile.name}</span></h2>
   <p>{profile.bio}</p>
 </section>
-{(preview || posts.length > 0) && (
+{(demo || posts.length > 0) && (
   <section class="realtor-section realtor-journal" id="journal">
     <p class="realtor-kicker">Journal</p>
     <h2>Notes for your next move</h2>
-    {preview ? <p>Share the local guides and practical advice you give your clients.</p> : (
+    {demo ? <p>Practical questions to ask as you get ready to buy or sell.</p> : (
       <div class="realtor-post-grid">
         {posts.map(({ id, data }) => (
           <article>
@@ -48,8 +75,8 @@ const posts = preview ? [] : (await publishedPosts()).slice(0, 3);
   <p class="realtor-kicker">Contact</p>
   <h2>Tell me what you’re looking for.</h2>
   <div class="realtor-contact-links">
+    {demo ? <p><span data-preview-number>{profile.phone}</span> · Sample preview</p> : <CallLink {...call} class="realtor-button" showNumber />}
     <a hidden={!profile.email} data-preview-email href={profile.email ? `mailto:${profile.email}` : undefined}>{profile.email}</a>
-    <a hidden={!profile.phone} data-preview-phone href={profile.phone ? `tel:${profile.phone.replace(/[^+\d]/g, "")}` : undefined}>{profile.phone}</a>
     <p data-preview-address>{profile.address}</p>
   </div>
 </section>

@@ -1,11 +1,11 @@
 import { readFileSync } from "node:fs";
 import type { APIRoute } from "astro";
 import { isCatalog } from "../../lib/site";
+import { demoServiceAssets } from "../../lib/services";
 import { themes } from "../../lib/themes";
 
 export function getStaticPaths() {
-  return isCatalog ? Object.keys(themes)
-    .flatMap((id) => [id, id + "-thumb"])
+  return isCatalog ? [...Object.keys(themes).flatMap((id) => [id, id + "-thumb"]), ...demoServiceAssets]
     .map((asset) => ({ params: { asset } })) : [];
 }
 
