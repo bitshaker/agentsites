@@ -4,3 +4,15 @@
 - **Launch, deployment, DNS or rollback**. Read [the launch runbook](docs/launch.md) before touching a domain, hosting account, or production branch. Keep the realtor as the account owner. Use existing authenticated connections and let the owner handle verification, purchases, and authorization screens when needed.
 - **Articles and SEO**. Read [the editorial workflow](docs/content.md) for draft and publication behavior, metadata checks, and repeat maintenance prompts. Verify claims before sending a draft for review.
 - **Verification**. Run `npm run verify`, inspect changed pages at desktop and mobile widths, and confirm deployment with `npm run verify:live -- <canonical-url>` after publishing. Report the exact commit, preview or live URL, and any blocked step. Keep credentials out of prompts, repository files, and logs.
+
+## Dependency security before pushing
+
+Before every push, run the following from each affected npm project directory using the repository’s supported Node version:
+
+```sh
+npm ci
+npm audit
+npm audit --omit=dev
+```
+
+Also review open GitHub Dependabot alerts (when accessible) and relevant upstream advisories for the locked Astro ecosystem and affected dependencies, even when npm reports zero vulnerabilities. Check any starter lockfiles included in generated downloads. Apply compatible fixes, update and review the lockfile, and rerun both audits and the repository’s checks, tests, and build as available. Do not use `npm audit fix --force`. If an advisory is unresolved or alert access is unavailable, report that before pushing; do not claim a clean audit across sources you could not check.
