@@ -1,0 +1,108 @@
+name: Merge tested security updates
+on:
+  workflow_run:
+    workflows: [Build and validate]
+    types: [completed]
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+concurrency:
+  group: merge-tested-npm-security
+  cancel-in-progress: false
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # This privileged workflow never checks out PR code or reads PR artifacts.
+      # Explicit gates are needed because this private repository's plan does
+      # not support branch protection or GitHub's built-in auto-merge.
+      - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const repo = context.repo;
+            const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
+              ...repo, run_id: run.id, filter: 'latest', per_page: 100,
+            });
+            const sitePassed = jobs.some(job => job.name === 'build' && job.conclusion === 'success');
+            const eligible = jobs.some(job => job.name === 'dependency-update' &&
+              job.conclusion === 'success' && job.steps?.some(step =>
+                step.name === 'Allow automatic security update' && step.conclusion === 'success'));
+            if (!sitePassed || !eligible) {
+              core.info('No verified npm patch/minor update with passing site checks.');
+              return;
+            }
+            // Fail closed if this exact tested base is not running security-only updates.
+            const base = context.payload.repository.default_branch;
+            const configPath = '.github/dependabot.yml';
+            // GitHub can leave workflow_run.pull_requests empty for bot PRs.
+            const candidates = await github.paginate(github.rest.pulls.list, {
+              ...repo, state: 'open', head: `${repo.owner}:${run.head_branch}`,
+              base: context.payload.repository.default_branch, per_page: 100,
+            });
+            for (const candidate of candidates) {
+              const { data: pr } = await github.rest.pulls.get({ ...repo, pull_number: candidate.number });
+              const testedBase = jobs.some(job => job.name === 'build' &&
+                job.steps?.some(step => step.name === `Validated base ${pr.base.sha}` &&
+                  step.conclusion === 'success'));
+              if (pr.state !== 'open' || pr.draft || pr.user.login !== 'dependabot[bot]' ||
+                  pr.head.repo?.full_name !== context.payload.repository.full_name ||
+                  !pr.head.ref.startsWith('dependabot/npm_and_yarn/') ||
+                  pr.base.ref !== context.payload.repository.default_branch ||
+                  pr.head.sha !== run.head_sha || !testedBase) {
+                core.info(`PR #${pr.number} is ineligible or has changed since testing; leaving it open.`);
+                continue;
+              }
+              const { data: config } = await github.rest.repos.getContent({
+                ...repo, path: configPath, ref: pr.base.sha,
+              });
+              if (Array.isArray(config) || config.sha !== 'c636176c23c4792f0d76abf81ee7020a24c42c7e') {
+                core.info('Dependabot configuration is not the verified npm security-only version.');
+                continue;
+              }
+              const { data: configCommits } = await github.rest.repos.listCommits({
+                ...repo, sha: pr.base.sha, path: configPath, per_page: 1,
+              });
+              const activatedAt = configCommits[0]?.commit?.committer?.date;
+              if (!activatedAt || Date.parse(pr.created_at) <= Date.parse(activatedAt)) {
+                core.info('Leaving bot PRs predating security-only configuration for manual review.');
+                continue;
+              }
+              const files = await github.paginate(github.rest.pulls.listFiles, {
+                ...repo, pull_number: pr.number, per_page: 100,
+              });
+              if (!files.length || files.some(file => file.status !== 'modified' ||
+                  !['package.json', 'package-lock.json'].includes(file.filename))) {
+                core.info(`PR #${pr.number} changes files outside the npm manifests; leaving it open.`);
+                continue;
+              }
+              const commits = await github.paginate(github.rest.pulls.listCommits, {
+                ...repo, pull_number: pr.number, per_page: 100,
+              });
+              if (!commits.length || commits.some(commit =>
+                  commit.author?.login !== 'dependabot[bot]' || !commit.commit.verification?.verified)) {
+                core.info(`PR #${pr.number} contains an unverified or non-Dependabot commit; leaving it open.`);
+                continue;
+              }
+              const { data: currentBase } = await github.rest.git.getRef({ ...repo, ref: `heads/${base}` });
+              if (currentBase.object.sha !== pr.base.sha) {
+                core.info('The target branch changed after validation; leaving the PR open.');
+                continue;
+              }
+              const result = await github.rest.pulls.merge({
+                ...repo, pull_number: pr.number, sha: run.head_sha, merge_method: 'squash',
+              });
+              if (!result.data.merged) throw new Error(result.data.message);
+              core.info(`Merged tested security update #${pr.number}.`);
+              // GITHUB_TOKEN pushes do not start the Pages workflow. Explicitly dispatch the
+              // existing default-branch publisher only after a successful protected merge.
+              await github.rest.actions.createWorkflowDispatch({
+                ...repo, workflow_id: 'publish-catalog.yml', ref: base,
+              });
+            }

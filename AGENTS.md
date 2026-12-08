@@ -16,3 +16,7 @@ npm audit --omit=dev
 ```
 
 Also review open GitHub Dependabot alerts (when accessible) and relevant upstream advisories for the locked Astro ecosystem and affected dependencies, even when npm reports zero vulnerabilities. Check any starter lockfiles included in generated downloads. Apply compatible fixes, update and review the lockfile, and rerun both audits and the repository’s checks, tests, and build as available. Do not use `npm audit fix --force`. If an advisory is unresolved or alert access is unavailable, report that before pushing; do not claim a clean audit across sources you could not check.
+
+## Dependabot security updates (source repository)
+
+New signed Dependabot npm security patch/minor PRs that modify only the npm manifest or lockfile may merge after OSV, both npm audits, applicable tests and the build pass on the current base. Major updates, earlier bot PRs, and other files stay manual. GitHub repository security updates must be enabled for Dependabot to open fixes. Copies of this starter do not inherit the source repository’s auto-merge setting.
