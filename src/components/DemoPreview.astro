@@ -1,5 +1,5 @@
 <script>
-  import { contrastRatio, buttonText, fonts, type Brand } from "../lib/themes";
+  import { contrastRatio, brandVariables, buttonText, fonts, type Brand } from "../lib/themes";
 
   const root = document.querySelector<HTMLElement>(".realtor");
   const original = new Map<Element, string>();
@@ -16,11 +16,9 @@
     ) || !Object.hasOwn(fonts, brand.font)) return;
 
     const ink = contrastRatio(brand.background, brand.ink) >= 4.5 ? brand.ink : buttonText(brand.background);
-    root.style.setProperty("--site-bg", brand.background);
-    root.style.setProperty("--site-ink", ink);
-    root.style.setProperty("--site-accent", brand.accent);
-    root.style.setProperty("--site-button-ink", buttonText(brand.accent));
-    root.style.setProperty("--site-display", fonts[brand.font].stack);
+    for (const [property, value] of Object.entries(brandVariables({ ...brand, ink }))) {
+      root.style.setProperty(property, value);
+    }
 
     for (const key of keys) {
       const input = profile[key === "number" ? "phone" : key];

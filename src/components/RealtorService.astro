@@ -1,5 +1,6 @@
 ---
 import "../styles/services.css";
+import Waves from "./Waves.astro";
 import CallLink from "./CallLink.astro";
 import RealtorImage from "./RealtorImage.astro";
 import { realtorPath, type Service, type servicePage } from "../lib/services";
@@ -17,12 +18,13 @@ interface Props {
 const { template, service, copy, profile, demo } = Astro.props;
 const call = { name: profile.name, phone: profile.phone, preview: !!demo };
 const alternate = service === "buyers" ? "sellers" : "buyers";
-const splitHero = service === "buyers" || template === "grove" || template === "tide";
+const splitHero = template !== "tide" && !(template === "dwell" && service === "sellers");
 ---
 <div class:list={["service-page", `service-${service}`]}>
   <section class="service-hero" aria-labelledby="service-title" data-call-start>
     <div class="service-hero-image photo-window">
-      <RealtorImage photo={copy.hero} sizes={splitHero ? "(max-width: 650px) 100vw, 55vw" : "100vw"} priority />
+      <RealtorImage photo={copy.hero} sizes={splitHero ? "(max-width: 650px) 100vw, max(62vw, 80svh)" : "max(100vw, 100svh)"} priority />
+      {template === "tide" && <Waves />}
     </div>
     <div class="service-hero-copy">
       <p class="realtor-kicker">{copy.label} <span class="service-kicker-separator" aria-hidden="true"></span> <span data-preview-market>{profile.market}</span></p>
@@ -49,7 +51,7 @@ const splitHero = service === "buyers" || template === "grove" || template === "
     <div class="realtor-width">
       <p class="realtor-kicker">How it works</p>
       <h2 id="service-plan-title">{copy.planTitle}</h2>
-      <ol>
+      <ol role="list">
         {copy.steps.map(([title, description], index) => (
           <li>
             <span class="step-count" aria-hidden="true">0{index + 1}</span>
@@ -73,7 +75,7 @@ const splitHero = service === "buyers" || template === "grove" || template === "
     </div>
   </section>
 
-  <section class="service-contact" id="contact" aria-labelledby="service-contact-title" data-call-panel>
+  <section class="service-contact" id="contact" aria-labelledby="service-contact-title" data-call-panel tabindex="-1">
     <div class="realtor-width">
       <p class="realtor-kicker">The first call</p>
       <h2 id="service-contact-title">{copy.closing}</h2>
@@ -90,8 +92,8 @@ const splitHero = service === "buyers" || template === "grove" || template === "
   <div class="service-cross-link realtor-width">
     <a href={realtorPath(alternate, demo)}>{alternate === "sellers" ? "Also selling a home?" : "Also buying a home?"}</a>
   </div>
-  <div class="service-mobile-call">
-    <CallLink {...call} class="realtor-button" />
+  <div class="service-mobile-call is-docked-away">
+    <CallLink {...call} class="realtor-button" compact />
   </div>
 </div>
 <script>
@@ -104,10 +106,8 @@ const splitHero = service === "buyers" || template === "grove" || template === "
         if (entry.intersectionRatio >= 0.3) visibleSections.add(entry.target);
         else visibleSections.delete(entry.target);
       }
-      const hideDock = visibleSections.size > 0;
-      dock.classList.toggle("is-docked-away", hideDock);
-      dock.toggleAttribute("inert", hideDock);
-    }, { threshold: 0.3 });
+      dock.classList.toggle("is-docked-away", visibleSections.size > 0);
+    }, { root: document, threshold: 0.3 });
     sections.forEach((section) => observer.observe(section));
   }
 </script>

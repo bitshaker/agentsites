@@ -1,8 +1,9 @@
 ---
 import "../styles/realtor.css";
 import { realtorPath, type RealtorPage } from "../lib/services";
-import { brandVariables, type Profile } from "../lib/site";
-import { buttonText, type Brand, type Theme } from "../lib/themes";
+import type { Profile } from "../lib/site";
+import { brandVariables, type Brand, type Theme } from "../lib/themes";
+import BrandMark from "./BrandMark.astro";
 import CallLink from "./CallLink.astro";
 import { phoneHref } from "../lib/phone";
 
@@ -21,24 +22,27 @@ const servicePage = page === "buyers" || page === "sellers";
 const inlineContact = servicePage || page === "home" || page === "about";
 ---
 <div
-  class:list={["realtor", "realtor-" + template, servicePage && "realtor-service"]}
+  class:list={["realtor", "realtor-" + template, servicePage && "realtor-service", page === "home" && "realtor-home"]}
   id="top"
-  style={{ ...brandVariables(brand), "--site-button-ink": buttonText(brand.accent) }}
+  style={brandVariables(brand)}
 >
-  <a class="realtor-skip" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="realtor-header">
-    <a class="realtor-wordmark" href={homeLink} data-preview-name>{profile.name}</a>
-    <nav aria-label="Primary">
+    <a class="realtor-wordmark" href={homeLink} aria-current={page === "home" ? "page" : undefined}><BrandMark {template} /><span data-preview-name>{profile.name}</span></a>
+    <button hidden type="button" class="menu-toggle" aria-label="Menu" aria-controls="main-navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav id="main-navigation" aria-label="Primary">
       {navigation.map(([section, label]) => (
         <a href={realtorPath(section, demo)} aria-current={page === section ? "page" : undefined}>{label}</a>
       ))}
     </nav>
     <CallLink class="realtor-header-contact" name={profile.name} phone={profile.phone} preview={!!demo} previewHref={inlineContact ? undefined : homeLink + "#contact"} compact />
   </header>
-  <main id="main-content"><slot /></main>
+  <main id="main-content" tabindex="-1"><slot /></main>
   <footer class="realtor-footer">
     <div>
-      <a class="realtor-wordmark" href={homeLink} data-preview-name>{profile.name}</a>
+      <a class="realtor-wordmark" href={homeLink}><BrandMark {template} /><span data-preview-name>{profile.name}</span></a>
       <p data-preview-brokerage>{profile.brokerage}</p>
       <nav aria-label="Footer">
         <a href={realtorPath("buyers", demo)}>Buying</a>
@@ -61,3 +65,26 @@ const inlineContact = servicePage || page === "home" || page === "about";
     </div>
   </footer>
 </div>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".realtor-header")!;
+  const menu = header.querySelector<HTMLButtonElement>(".menu-toggle")!;
+  menu.hidden = false;
+
+  function showMenu(open: boolean) {
+    menu.setAttribute("aria-expanded", String(open));
+  }
+  menu.addEventListener("click", () => showMenu(menu.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Node && !menu.contains(event.target)) showMenu(false);
+  });
+  header.addEventListener("focusout", (event) => {
+    if (!header.contains(event.relatedTarget as Node)) showMenu(false);
+  });
+  header.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      showMenu(false);
+      menu.focus();
+    }
+  });
+</script>

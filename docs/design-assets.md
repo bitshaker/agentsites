@@ -4,10 +4,12 @@ The four demo photos were generated with the built-in ImageGen tool and exported
 
 | Workspace file | Use |
 | --- | --- |
-| [buyer-courtyard.webp](../examples/images/buyer-courtyard.webp) | Buyer hero and catalog cover |
-| [seller-twilight.webp](../examples/images/seller-twilight.webp) | Seller hero and catalog cover |
+| [buyer-courtyard.webp](../examples/images/buyer-courtyard.webp) | Buyer hero |
+| [seller-twilight.webp](../examples/images/seller-twilight.webp) | Seller hero |
 | [buyer-keys.webp](../examples/images/buyer-keys.webp) | Buyer guidance section |
 | [seller-interior.webp](../examples/images/seller-interior.webp) | Seller guidance section |
+
+The catalog renders the selected template’s home and buyer pages in its desktop and phone frames. They update with the templates without needing separate screenshots. Dwell and Grove use service detail photos in their home galleries. In site mode they can also use service hero photos if no detail photos are supplied.
 
 ## Prompts
 

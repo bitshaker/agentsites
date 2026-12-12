@@ -112,12 +112,3 @@ export type About = typeof site.about;
 export function brandFor(template: Theme, brand: Partial<Brand> = {}): Brand {
   return { ...themes[template].brand, ...brand };
 }
-
-export function brandVariables(brand: Brand) {
-  return {
-    "--site-bg": brand.background,
-    "--site-ink": brand.ink,
-    "--site-accent": brand.accent,
-    "--site-display": fonts[brand.font].stack,
-  };
-}
